@@ -600,10 +600,13 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
       color: #991b1b;
     }}
 
-    /* Images */
+    /* Images — strictly fit within one A4 page, never split across pages */
     .embedded-img {{
       max-width: 100%;
+      max-height: 200mm;
+      width: auto;
       height: auto;
+      object-fit: contain;
       display: block;
       margin: 14px auto;
       border-radius: 8px;
@@ -718,15 +721,42 @@ def main():
     else:
         combined_md = f"# ספר הלמידה – {project_info['app_name']}\n\n"
 
-    # Auto-include visual Architecture & UML Diagrams chapter if Learning/Diagrams/Architecture-Diagram-Prompts.md exists
-    diagrams_md = learning_dir / "Diagrams/Architecture-Diagram-Prompts.md"
-    if diagrams_md.is_file() and "Screen-Flow.png" not in combined_md and "Architecture-UML.png" not in combined_md:
-        diag_text = diagrams_md.read_text(encoding="utf-8", errors="ignore")
-        combined_md += "\n\n---\n\n" + diag_text
+    # Include visual Architecture, Screen-Flow & UML images ONLY (keep AI prompts in Markdown only, never in PDF)
+    images_dir = learning_dir / "Images"
+    visual_diagrams = [
+        ("Architecture-Overview.png", "תרשים ארכיטקטורה כללית של הפרויקט"),
+        ("Screen-Flow.png", "תרשים זרימת מסכים (Shell Flyout)"),
+        ("Architecture-UML.png", "תרשים מחלקות (UML Class Diagram)"),
+    ]
+    available_diagrams = [(fname, title) for fname, title in visual_diagrams if (images_dir / fname).is_file() and fname not in combined_md]
+    if available_diagrams:
+        combined_md += "\n\n---\n\n# ארכיטקטורה, זרימת מסכים ותרשים מחלקות (UML)\n\n"
+        for fname, title in available_diagrams:
+            combined_md += f"## {title}\n\n![{title}](Images/{fname})\n\n"
 
-    # Auto-discover all guides in Learning/Guides/ (excluding README index)
+    # Auto-discover all full course chapters in Learning/Docs/ (excluding Assignments & README)
+    docs_md_dir = learning_dir / "Docs"
+    if docs_md_dir.exists():
+        doc_files = [p for p in sorted(list(docs_md_dir.glob("*.md"))) if p.name.lower() != "readme.md"]
+        for doc_path in doc_files:
+            print(f"Discovered chapter doc: {doc_path.name}")
+            doc_content = doc_path.read_text(encoding="utf-8")
+            combined_md += f"\n\n---\n\n{doc_content}\n"
+
+    # Auto-discover all practical screen guides in Learning/Guides/ (in stage order, excluding README)
     if guides_dir.exists():
-        guide_files = [p for p in sorted(list(guides_dir.glob("*.md"))) if p.name.lower() != "readme.md"]
+        preferred_order = [
+            "MainPage-Guide.md",
+            "MapDisplayPage-Guide.md",
+            "CoffeePinsPage-Guide.md",
+            "UserLocationPage-Guide.md",
+            "CoffeeRoutesPage-Guide.md",
+        ]
+        all_guides = [p for p in sorted(list(guides_dir.glob("*.md"))) if p.name.lower() != "readme.md"]
+        guide_files = sorted(
+            all_guides,
+            key=lambda p: (preferred_order.index(p.name) if p.name in preferred_order else 999, p.name),
+        )
         for guide_path in guide_files:
             print(f"Discovered guide: {guide_path.name}")
             with open(guide_path, "r", encoding="utf-8") as f:
@@ -735,7 +765,7 @@ def main():
             guide_title = guide_path.stem
             # Clean title for heading
             clean_title = guide_title.replace("-Guide", "").replace("_", " ")
-            combined_md += f"\n\n---\n\n# פרק למידה מעשי – מסך: {clean_title} (פירוק לבלוקים והסבר מלא)\n\n"
+            combined_md += f"\n\n---\n\n# נספח פירוק מסך – {clean_title}\n\n"
             # Strip initial H1 to preserve hierarchy
             guide_body = re.sub(r'^#\s+.*?\n', '', guide_content, count=1)
             combined_md += guide_body
