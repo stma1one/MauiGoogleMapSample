@@ -44,10 +44,10 @@
 
 1. פתחו את הקובץ `MauiGoogleMapSample.Tests/MapConfigurationValidatorTests.cs`.
 2. הוסיפו בדיקה חדשה בשם:
-   `ValidateApiKey_WhenMissingAIzaPrefix_ReturnsInvalid`
+   `ValidateApiKey_WhenContainingInternalSpaces_ReturnsInvalid`
 3. השתמשו במבנה **Arrange – Act – Assert**:
    * **Arrange:** צרו מופע של `MapConfigurationValidator`.
-   * **Act:** העבירו מחרוזת ארוכה מ-20 תווים שלא מתחילה ב-`AIza` (למשל `"ZZZZ12345678901234567890"`).
+   * **Act:** העבירו מחרוזת ארוכה מ-20 תווים שמכילה רווח באמצע (למשל `"AQ.ExampleKey 123456789012345"`).
    * **Assert:** ודאו ש-`result.IsValid` הוא `false` וש-`result.StatusTitle` מכיל `"קידומת"`.
 4. בצעו **Build** והריצו את כל הבדיקות כדי לוודא שהבדיקה החדשה עוברת:
    * **ב-Visual Studio:** `Build -> Build Solution`, ולאחר מכן `Test -> Test Explorer -> Run All Tests` — ודאו שכל הבדיקות ירוקות (`Passed`).

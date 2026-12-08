@@ -825,7 +825,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>היכנסו ל-<a href="https://console.cloud.google.com/">Google Cloud Console</a> עם חשבון Google.</li>
 <li>צרו פרויקט חדש בשם <code>CoffeeMap-MAUI</code>.</li>
 <li>בתפריט הצד עברו ל-<strong>APIs &amp; Services -&gt; Library</strong>, חפשו <strong>Maps SDK for Android</strong> ולחצו <strong>Enable</strong>.</li>
-<li>עברו ל-<strong>APIs &amp; Services -&gt; Credentials</strong>, לחצו <strong>+ CREATE CREDENTIALS -&gt; API key</strong>, והעתיקו את המפתח (מתחיל ב-<code>AIza...</code>).</li>
+<li>עברו ל-<strong>APIs &amp; Services -&gt; Credentials</strong>, לחצו <strong>+ CREATE CREDENTIALS -&gt; API key</strong>, והעתיקו את המפתח (לרוב מתחיל ב-<code>AIza...</code> או <code>AQ....</code>, אך גוגל עשויה להנפיק גם קידומות אחרות — אין להסתמך על קידומת קשיחה).</li>
 </ol>
 <div class="alert-security">
 <strong>🚨 חובה לקרוא לפני ששומרים את המפתח!</strong><br/>
@@ -928,10 +928,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div></div>
 <hr />
 <h2>1. מה הבעיה? למה אסור להדביק API Key ישירות בקוד או ב-<code>AndroidManifest.xml</code>?</h2>
-<p>כאשר אתם מנפיקים מפתח Google Maps API (<code>AIza...</code>), המפתח הזה מקושר לחשבון Google Cloud שלכם.<br />
+<p>כאשר אתם מנפיקים מפתח Google Maps API (למשל <code>AIza...</code> או <code>AQ....</code>), המפתח הזה מקושר לחשבון Google Cloud שלכם.<br />
 אם תדביקו אותו ישירות בתוך <code>AndroidManifest.xml</code> ותעלו את הפרויקט ל-GitHub:</p>
 <ul>
-<li><strong>בוטים אוטומטיים</strong> סורקים את כל המאגרים הציבוריים ב-GitHub 24/7 ומזהים מפתחות <code>AIza...</code> תוך שניות.</li>
+<li><strong>בוטים אוטומטיים</strong> סורקים את כל המאגרים הציבוריים ב-GitHub 24/7 ומזהים מפתחות API של Google (כגון <code>AIza...</code> או <code>AQ....</code>) תוך שניות.</li>
 <li>תוקפים עלולים לנצל את המפתח שלכם באפליקציות שלהם, לחרוג מהמכסה החינמית, לגרום לחיובים כספיים או לחסימת האפליקציה שלכם.</li>
 <li><strong>ומה עם למחוק את המפתח ידנית לפני כל <code>git push</code>?</strong> זו שיטה מסוכנת — מספיק ששוכחים פעם אחת, והמפתח נשמר לצמיתות בהיסטוריית ה-Git!</li>
 </ul>
@@ -1014,7 +1014,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </ol>
 </li>
 </ul>
-<pre><code class="language-xml"><div class="code-block" dir="ltr"><div class="code-header"><span class="code-lang">XML</span></div><pre class="highlight"><code><span class="code-line"><span class="line-marker"> </span><span class="nt">&lt;Project&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span></span><span class="code-line"><span class="line-marker"> </span>+<span class="w">   </span><span class="nt">&lt;GoogleMapsApiKey&gt;</span>AIzaSy...המפתח_האמיתי_שלכם_כאן...<span class="nt">&lt;/GoogleMapsApiKey&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="w">  </span><span class="nt">&lt;/PropertyGroup&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="nt">&lt;/Project&gt;</span></span></code></pre></div></code></pre>
+<pre><code class="language-xml"><div class="code-block" dir="ltr"><div class="code-header"><span class="code-lang">XML</span></div><pre class="highlight"><code><span class="code-line"><span class="line-marker"> </span><span class="nt">&lt;Project&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span></span><span class="code-line"><span class="line-marker"> </span>+<span class="w">   </span><span class="nt">&lt;GoogleMapsApiKey&gt;</span>הדביקו_כאן_את_המפתח_האמיתי_מ_Google_Cloud<span class="nt">&lt;/GoogleMapsApiKey&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="w">  </span><span class="nt">&lt;/PropertyGroup&gt;</span></span><span class="code-line"><span class="line-marker"> </span><span class="nt">&lt;/Project&gt;</span></span></code></pre></div></code></pre>
 <hr />
 <h3>שלב ד': חיבור הקובץ וההזרקה בתוך <code>MauiGoogleMapSample.csproj</code></h3>
 <p>פתחו את <code>MauiGoogleMapSample/MauiGoogleMapSample.csproj</code> (קליק ימני על הפרויקט -&gt; <code>Edit Project File</code>) וודאו שהשורות הבאות קיימות לפני <code>&lt;/Project&gt;</code>:</p>

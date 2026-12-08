@@ -156,7 +156,7 @@ private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 1. היכנסו ל-[Google Cloud Console](https://console.cloud.google.com/) עם חשבון Google.
 2. צרו פרויקט חדש בשם `CoffeeMap-MAUI`.
 3. בתפריט הצד עברו ל-**APIs & Services -> Library**, חפשו **Maps SDK for Android** ולחצו **Enable**.
-4. עברו ל-**APIs & Services -> Credentials**, לחצו **+ CREATE CREDENTIALS -> API key**, והעתיקו את המפתח (מתחיל ב-`AIza...`).
+4. עברו ל-**APIs & Services -> Credentials**, לחצו **+ CREATE CREDENTIALS -> API key**, והעתיקו את המפתח (לרוב מתחיל ב-`AIza...` או `AQ....`, אך גוגל עשויה להנפיק גם קידומות אחרות — אין להסתמך על קידומת קשיחה).
 
 <div class="alert-security">
 <strong>🚨 חובה לקרוא לפני ששומרים את המפתח!</strong><br/>
