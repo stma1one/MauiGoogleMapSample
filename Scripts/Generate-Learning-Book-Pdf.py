@@ -93,15 +93,47 @@ def highlight_code(code, name, attrs):
     from pygments.formatters import HtmlFormatter
 
     lang = (name or "").strip().lower()
+    if lang == "mermaid":
+        return ""
     if not lang:
         lang = "text"
     try:
-        lexer = get_lexer_by_name(lang, stripall=True)
+        lexer = get_lexer_by_name(lang, stripall=False)
     except Exception:
         lexer = TextLexer()
     formatter = HtmlFormatter(nowrap=True, style="friendly")
-    highlighted = highlight(code, lexer, formatter)
-    return f'<div class="code-block" dir="ltr"><div class="code-header"><span class="code-lang">{lang.upper()}</span></div><pre class="highlight"><code>{highlighted}</code></pre></div>'
+    add_marker_re = re.compile(r"(?:\s*//\s*\[\+\]\s*|\s*<!--\s*\[\+\]\s*-->\s*)$")
+    lines = code.splitlines()
+    has_added = False
+    rendered_lines = []
+    for raw_line in lines:
+        is_added = bool(add_marker_re.search(raw_line))
+        clean_line = add_marker_re.sub("", raw_line) if is_added else raw_line
+        if is_added:
+            has_added = True
+        hl = highlight(clean_line, lexer, formatter).rstrip("\r\n")
+        if not hl:
+            hl = "&nbsp;"
+        if is_added:
+            rendered_lines.append(
+                f'<span class="code-line code-line-added"><span class="line-marker">+</span>{hl}</span>'
+            )
+        else:
+            rendered_lines.append(
+                f'<span class="code-line"><span class="line-marker"> </span>{hl}</span>'
+            )
+    legend = (
+        '<span class="code-legend">שורות מודגשות בירוק (+) = תוספת לקובץ קיים</span>'
+        if has_added
+        else ""
+    )
+    body = "".join(rendered_lines)
+    return (
+        f'<div class="code-block" dir="ltr">'
+        f'<div class="code-header"><span class="code-lang">{lang.upper()}</span>{legend}</div>'
+        f'<pre class="highlight"><code>{body}</code></pre>'
+        f'</div>'
+    )
 
 def transform_callouts(html_text: str) -> str:
     """Converts GitHub-style alerts into attractive callout boxes."""
@@ -156,6 +188,7 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
     from markdown_it import MarkdownIt
     from pygments.formatters import HtmlFormatter
 
+    combined_md = re.sub(r"```mermaid\b.*?```", "", combined_md, flags=re.DOTALL | re.IGNORECASE)
     md = MarkdownIt("commonmark", {"html": True, "highlight": highlight_code}).enable("table")
     html_body = md.render(combined_md)
     html_body = transform_callouts(html_body)
@@ -192,7 +225,7 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
       size: A4;
       margin: 16mm 14mm 18mm 14mm;
       @bottom-left {{
-        content: "נוצר על ידי טל סימון - tal.simon@gmail.com";
+        content: "נכתב על ידי טל סימון · tal.simon@gmail.com";
         font-family: 'Assistant', sans-serif;
         font-size: 8.5pt;
         color: #64748b;
@@ -415,6 +448,36 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
       font-family: 'Fira Code', monospace;
     }}
 
+    .code-legend {{
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #166534;
+      background: #dcfce7;
+      padding: 1px 7px;
+      border-radius: 999px;
+      direction: rtl;
+    }}
+
+    .code-line {{
+      display: block;
+      padding: 0 4px;
+    }}
+
+    .code-line-added {{
+      background: #dcfce7;
+      border-left: 3px solid #16a34a;
+      margin: 0 -14px;
+      padding: 0 14px 0 11px;
+    }}
+
+    .line-marker {{
+      display: inline-block;
+      width: 14px;
+      color: #15803d;
+      font-weight: 800;
+      user-select: none;
+    }}
+
     pre.highlight {{
       margin: 0;
       padding: 10px 14px;
@@ -575,18 +638,19 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
   </style>
 </head>
 <body>
-  <div class="pdf-watermark">נוצר על ידי טל סימון - tal.simon@gmail.com</div>
+  <div class="pdf-watermark">נכתב על ידי טל סימון · tal.simon@gmail.com</div>
 
   <!-- Cover Page -->
   <div class="cover-page">
     <div class="cover-badge">תיעוד הנדסי ומדריך למידה מלא</div>
     <div class="cover-title">MAUI Learning Book</div>
-    <div class="cover-subtitle">ספר הלמידה, הארכיטקטורה והפיתוח המודרך ב-.NET MAUI</div>
+    <div class="cover-subtitle">ספר הלמידה, הארכיטקטורה והפיתוח המודרך למפות Google Maps ו-GPS ב-.NET MAUI</div>
     <div class="cover-divider"></div>
     <div class="cover-meta">
-      <p><strong>פרויקט יישום:</strong> {app_name} (.NET MAUI & SQLite)</p>
-      <p><strong>ארכיטקטורה:</strong> MVVM, Service Layer & Repository Pattern</p>
-      <p><strong>טכנולוגיות:</strong> C# 12, .NET 10, XAML, SQLite-net-pcl, xUnit</p>
+      <p><strong>מחבר:</strong> טל סימון (tal.simon@gmail.com)</p>
+      <p><strong>פרויקט יישום:</strong> {app_name} (CoffeeMap · .NET 10 MAUI &amp; Google Maps)</p>
+      <p><strong>ארכיטקטורה:</strong> Vanilla C# MVVM, DI, Services &amp; Shell Flyout</p>
+      <p><strong>טכנולוגיות:</strong> C#, .NET 10 MAUI, Microsoft.Maui.Controls.Maps, Geolocation, xUnit v3</p>
       <p><strong>שנת לימודים:</strong> 2026</p>
     </div>
   </div>
