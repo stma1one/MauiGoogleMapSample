@@ -29,7 +29,7 @@ public class MapConfigurationValidator : IMapConfigurationValidator
             return new MapConfigCheckResult(
                 false,
                 "פורמט מפתח קצר מדי",
-                "מפתח Google Maps API תקין ארוך מ-20 תווים (ובדרך כלל מתחיל ב-AIza).");
+                "מפתח Google Maps API תקין ארוך מ-20 תווים (למשל AIza... או AQ.... — הקידומת עשויה להשתנות).");
         }
 
         return new MapConfigCheckResult(
