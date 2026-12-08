@@ -36,6 +36,7 @@ Read `.agents/skills/maui-k12-baton-workflow/SKILL.md` at the start of every ses
 - `.agents/skills/maui-k12-baton-workflow/references/student-capability-gates.md` (pedagogical gates, two-track mastery, ownership defaults)
 - `.agents/skills/maui-k12-baton-workflow/references/maui-specialist-guardrails.md` (Vanilla C# MVVM, SQLite, XAML, Shell, tests, verification)
 - `.agents/skills/maui-k12-baton-workflow/references/bagrut-5u-requirements.md` (5-unit Bagrut 883589 rubric: at least 1 AI path in Sec 5 (one or more allowed, with optional enrichment suggestions), Sec 6–10 electives, periodic reminders, and separate AI code attribution)
+- `.agents/skills/maui-step-guide-author/references/docs-quality-standards.md` (Hebrew RTL guide authoring, Why-before-How, per-class member tables above code, RTL-safe light diagrams, PDF anti-clipping, relative `LINK_URI` links, watermark, PyMuPDF verification gate, and multi-branch `git worktree` sync rules)
 
 Use them for any feature, screen, refactor, code review, test work, or learning documentation in this .NET MAUI student project.
 
