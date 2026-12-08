@@ -867,6 +867,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </div>
 </div>
+<div class="callout callout-important"><div class="callout-icon">⚠️</div><div class="callout-content"><p><strong>למה יש תיבת הזנה של API Key ב-<code>MainPage</code> אם המפתח אמור להגיע מ-<code>Secrets.props</code> / משתנה סביבה?</strong>
+המפתח האמיתי של Google Maps <strong>אינו</strong> נקרא מתיבת הטקסט במסך — הוא מוזרק בזמן הקומפילציה מקובץ <code>Secrets.props</code> (או משתנה סביבה, ראו <a href="01b-Securing-Api-Key-With-Secrets-And-GitIgnore.pdf">01b-Securing-Api-Key-With-Secrets-And-GitIgnore.pdf</a>) אל תוך <code>AndroidManifest.xml</code>, ושם Google Maps SDK קורא אותו אוטומטית.
+השירות <code>MapConfigurationValidator</code> ומסך הבדיקה <code>MainPage</code> משמשים לשתי מטרות פדגוגיות בשלב 1 (לפני בניית המפה בשלב 2):</p>
+<ol>
+<li><strong>בודק פורמט אינטראקטיבי (Sanity Check)</strong> — מאפשר לתלמיד להדביק מפתח ולוודא שאינו ריק, שאינו Placeholder ושאורכו תקין (בלי לשמור אותו).</li>
+<li><strong>הקמת שלד MVVM + DI + <code>xUnit v3</code> מלא כבר בשלב 1</strong> (<code>MainPage.xaml</code> → <code>SetupStatusViewModel</code> → <code>IMapConfigurationValidator</code>).</li>
+</ol>
+<p><strong>איפה מוגדר מסך הבדיקה?</strong> בקבצים <code>MauiGoogleMapSample/MainPage.xaml</code>, <code>MauiGoogleMapSample/MainPage.xaml.cs</code> ו-<code>MauiGoogleMapSample/ViewModels/SetupStatusViewModel.cs</code> (הפירוק המלא של המסך מופיע גם בהמשך הספר תחת <strong>&quot;נספח פירוק מסך – MainPage&quot;</strong>).</p>
+</div></div>
 <h3>6.1 הגדרת הממשק (<code>Interface</code>): <code>Services/IMapConfigurationValidator.cs</code></h3>
 <p>לפני כתיבת המחלקה המממשת, מגדירים <strong>ממשק (<code>interface</code>)</strong> שקובע אילו פעולות ומאפיינים השירות מבטיח לספק — כך ה-ViewModel תלוי רק בחוזה (DI) ולא במימוש ספציפי:</p>
 <table>

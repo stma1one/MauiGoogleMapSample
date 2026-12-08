@@ -203,6 +203,15 @@ private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 </div>
 </div>
 
+> [!IMPORTANT]
+> **למה יש תיבת הזנה של API Key ב-`MainPage` אם המפתח אמור להגיע מ-`Secrets.props` / משתנה סביבה?**
+> המפתח האמיתי של Google Maps **אינו** נקרא מתיבת הטקסט במסך — הוא מוזרק בזמן הקומפילציה מקובץ `Secrets.props` (או משתנה סביבה, ראו [01b-Securing-Api-Key-With-Secrets-And-GitIgnore.pdf](01b-Securing-Api-Key-With-Secrets-And-GitIgnore.pdf)) אל תוך `AndroidManifest.xml`, ושם Google Maps SDK קורא אותו אוטומטית.
+> השירות `MapConfigurationValidator` ומסך הבדיקה `MainPage` משמשים לשתי מטרות פדגוגיות בשלב 1 (לפני בניית המפה בשלב 2):
+> 1. **בודק פורמט אינטראקטיבי (Sanity Check)** — מאפשר לתלמיד להדביק מפתח ולוודא שאינו ריק, שאינו Placeholder ושאורכו תקין (בלי לשמור אותו).
+> 2. **הקמת שלד MVVM + DI + `xUnit v3` מלא כבר בשלב 1** (`MainPage.xaml` → `SetupStatusViewModel` → `IMapConfigurationValidator`).
+>
+> **איפה מוגדר מסך הבדיקה?** בקבצים `MauiGoogleMapSample/MainPage.xaml`, `MauiGoogleMapSample/MainPage.xaml.cs` ו-`MauiGoogleMapSample/ViewModels/SetupStatusViewModel.cs` (הפירוק המלא של המסך מופיע גם בהמשך הספר תחת **"נספח פירוק מסך – MainPage"**).
+
 ### 6.1 הגדרת הממשק (`Interface`): `Services/IMapConfigurationValidator.cs`
 
 לפני כתיבת המחלקה המממשת, מגדירים **ממשק (`interface`)** שקובע אילו פעולות ומאפיינים השירות מבטיח לספק — כך ה-ViewModel תלוי רק בחוזה (DI) ולא במימוש ספציפי:
