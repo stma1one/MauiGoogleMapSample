@@ -2,10 +2,12 @@
 
 Use this template as a structure, not as filler. Remove sections that do not help the current student, but never invent project facts to fill them. Write explanations in Hebrew while keeping code and technical identifiers in English.
 
-**Pedagogical Rules (Non-Negotiable):**
-- Always open with `## המטרה והזרימה` (what the user gets -> numbered step-by-step flow -> what we build in code).
-- **Explain Before Code:** Always introduce and explain new C#/XAML types, attributes, or patterns *before* showing the code block that uses them.
-- **Keep Guides Student-Facing:** Never mention internal agent infrastructure (`MAUI-Agent-Mode.json`, `maui-k12-baton-workflow`, `Baton Stage`, `Workflow Stage:`) or paste raw `@startuml` blocks inside student guides.
+**Pedagogical Rules (Non-Negotiable — see also `references/docs-quality-standards.md`):**
+- Always open with `## המטרה והזרימה` (what the user gets -> numbered step-by-step flow -> what we build in code), followed by a layer/block visual diagram under the section heading.
+- **Explain Before Code & Dedicated Class Tables:** Always explain Why-before-How (`מטרת המחלקה / הפעולה`) and place a dedicated per-class member table (`### שדות, תכונות ופעולות ב-<ClassName>`) **above** its code block (never after code, never merged across classes).
+- **Diff Highlighting:** When editing existing files, omit unchanged lines (`// ... הושמט לצורך בהירות`) and highlight only newly added lines (stripping raw `[+]` markers before PDF rendering).
+- **Keep Guides Student-Facing:** Never mention internal agent infrastructure (`MAUI-Agent-Mode.json`, `maui-k12-baton-workflow`, `Baton Stage`, `Workflow Stage:`) or paste raw `@startuml` / Mermaid blocks into rendered PDFs.
+- **Close with `קריאה נוספת` & `שאלות בקרה`:** Include verified official documentation links and 2–3 short classroom control questions at the end of every stage.
 
 ```markdown
 # <Feature or Screen> – <student-facing title>
