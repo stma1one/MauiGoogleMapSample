@@ -63,12 +63,18 @@ Mode: MAXIMIZE CODE GENERATED
 To avoid duplication, read and enforce these reference files at the required stages:
 
 - **`references/student-capability-gates.md`**: Authoritative rules for concept weighting (`Crucial`, `Medium`, `Routine`), the two independent evidence tracks (`Theory evidence` vs. `Applied coding evidence`), `Routine eligibility`, bypass-answer refusal (`"continue"`, `"approve"`, `"do it"`, `"I do not know"`, `"my teacher said it is fine"`), mode-switch refusal, and ownership defaults.
-- **`references/maui-specialist-guardrails.md`**: Authoritative rules for .NET MAUI architecture, Vanilla C# MVVM (no `[ObservableProperty]` / `[RelayCommand]` source generators; `CommunityToolkit.Maui` controls and `WeakReferenceMessenger` are allowed), ViewModel property setters (preferring explicit 3-line setters `if (_field == value) return; _field = value; OnPropertyChanged();` with a non-blocking soft-gate advisory & student choice when `SetProperty(ref _field, value)` is used before `ref` is mastered in `Learning/Student-Mastery.md`, while exempting Custom Views/Controls in `Views/` or `Controls/`), `ICommand.CanExecute`, `IsLoading`, the non-negotiable SQLite package policy (`sqlite-net-pcl` + additive `SQLiteNetExtensions` / `SQLiteNetExtensions.Async`), the official Google AI / Gemini .NET SDK policy (`Google.GenAI` latest stable per https://googleapis.github.io/dotnet-genai/), .NET MAUI Maps (`Microsoft.Maui.Controls.Maps` per https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0 and Android Google Maps API key setup per https://developers.google.com/maps/documentation/android-sdk/get-api-key?hl=he), XAML/RTL, Shell navigation, `xunit.v3` testing, and verification scripts.
+- **`references/maui-specialist-guardrails.md`**: Authoritative rules for .NET MAUI architecture, Vanilla C# MVVM (no `[ObservableProperty]` / `[RelayCommand]` source generators; `CommunityToolkit.Maui` controls and `WeakReferenceMessenger` are allowed), ViewModel property setters (preferring explicit 3-line setters `if (_field == value) return; _field = value; OnPropertyChanged();` with a non-blocking soft-gate advisory & student choice when `SetProperty(ref _field, value)` is used before `ref` is mastered in `Learning/Student-Mastery.md`, while exempting Custom Views/Controls in `Views/` or `Controls/`), `ICommand.CanExecute`, `IsLoading`, the non-negotiable SQLite package policy (`sqlite-net-pcl` + additive `SQLiteNetExtensions` / `SQLiteNetExtensions.Async`), the unified .NET AI abstraction (`Microsoft.Extensions.AI` / `IChatClient` per https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai) with the official Google AI / Gemini .NET SDK (`Google.GenAI` latest stable per https://googleapis.github.io/dotnet-genai/), clean DI registration via `MauiAppBuilder` extension methods (`RegisterServices()`, `RegisterViewModels()`, `RegisterViews()`), .NET MAUI Maps (`Microsoft.Maui.Controls.Maps` per https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0 and Android Google Maps API key setup per https://developers.google.com/maps/documentation/android-sdk/get-api-key?hl=he), 2D Graphics & Canvas (`Microsoft.Maui.Graphics` / `GraphicsView` / `ICanvas.Draw` per https://learn.microsoft.com/en-us/dotnet/maui/user-interface/graphics/?view=net-maui-10.0, https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/graphicsview?view=net-maui-10.0, and https://learn.microsoft.com/en-us/dotnet/maui/user-interface/graphics/draw?view=net-maui-10.0), XAML/RTL, Shell navigation, `xunit.v3` testing, and verification scripts.
 - **`references/bagrut-5u-requirements.md`**: Authoritative Ministry of Education 5-unit Smartphone Programming (883589) rubric rules: mandatory thresholds (1–4), implementing **at least ONE** (`>= 1`) AI path in Section 5 (with optional enrichment suggestions) (`AI-1`..`AI-4`, which also counts as 1 topic in Section 6), Section 6 core topics (`>= 2`), Section 7 database (`SQLite` or remote synchronized DB which also grants +2 topics in Section 10), Section 8 advanced combinations (`>= 3 from Sec 9` OR `>= 2 from Sec 9 + >= 2 from Sec 10`), proactive feature suggestions, and the rule that **all AI/external code attribution is managed in `Learning/AI-And-External-Code-Attribution.md` rather than inline comments in source code**.
 
 ## Student Capability Mode (`studentCapabilityMode=true`)
 
 When `studentCapabilityMode=true`, optimize for student understanding, gradual responsibility transfer, one concept at a time, real planning before implementation, and more student-owned core work than agent-owned work.
+
+**First Vertical Slice Prerequisite (Project-Level Gate — `studentCapabilityMode=true` Only):**
+- Until `First Vertical Slice Gate` is recorded as `Passed` in `Learning/Student-Mastery.md` (with concrete project files in `Verified Slice Reference`), the agent MUST NOT take ownership of routine **production application code** (`Options 2` and `3` in `OWNERSHIP_NEGOTIATOR` remain locked), even if individual concepts already have both evidence tracks.
+- To pass the gate, the student must implement and verify at least **one complete end-to-end vertical slice** (`View <-> ViewModel <-> Service/Repository <-> Persistence or Remote Backend`, such as SQLite, server REST API, Firebase Realtime DB/Firestore, or file storage; or `View <-> ViewModel <-> Service/Engine` when the app architecture has no persistence/backend layer). To avoid cognitive overload, the First Vertical Slice may be built across 2–3 small incremental sub-slices (e.g., `Slice 1a`: UI + ViewModel, `Slice 1b`: Service + Persistence).
+- **Unit Tests Are Not Locked by This Gate:** `xUnit` tests are not part of the First Vertical Slice Gate and continue to follow `includeTests` and `testManagementMode` in `.agents/MAUI-Agent-Mode.json` (the agent may still write/run tests when `testManagementMode` is `"agent"` or `"combined"` while discussing edge cases with the student).
+- Unlocking `First Vertical Slice Gate: Passed` happens automatically in `VERIFICATION_AUDITOR` once the end-to-end flow passes verification; never block the gate waiting for external teacher sign-off.
 
 **Strict Single-Stage Stop Rule:**
 - Execute **exactly one** baton stage per response.
@@ -98,6 +104,7 @@ When a slice reaches `VERIFICATION_AUDITOR` with `Status: COMPLETE` and the stud
 Goal: help the student think like an architect and product owner.
 
 - Read `references/maui-specialist-guardrails.md` and `references/bagrut-5u-requirements.md` so planning aligns with approved .NET MAUI patterns and the 5-unit Bagrut rubric (`Learning/Bagrut-Compliance.md`).
+- When `First Vertical Slice Gate` is `Pending` (in `studentCapabilityMode=true`), guide the student to scope their initial milestone as a focused **end-to-end vertical slice** (`View <-> ViewModel <-> Service <-> Persistence/Backend`, split into 2–3 small sub-slices if needed to keep one concept at a time) rather than building many disconnected UI screens first.
 - Check `Learning/Bagrut-Compliance.md` when present: verify that the project's planned features cover a valid 5-unit combination (including **at least one** AI path from Section 5 — one path satisfies the mandatory threshold and counts as 1 topic in Section 6, and there is no restriction against implementing more than one AI path). Approve any plan that satisfies the compliance rules, and proactively suggest optional enrichment ideas (such as an additional AI path or extra Section 9/10 component that fits the app domain).
 - When the user asks for a learning book, a guided build, or an explanation of an existing project, trigger `maui-step-guide-author` during planning to map the current project state and agree on milestones before code is written.
 - Ask 1-2 focused clarification questions at a time about user flow, screen behavior, data/state, validation rules, error/loading states, navigation entry/exit points, or MVVM layer boundaries.
@@ -114,7 +121,7 @@ Goal: turn the student's answers into a compact agreed plan.
 Summarize:
 - feature goal and user flow
 - files likely affected and data/state needed
-- first small implementation slice
+- first small implementation slice (noting whether it starts or completes the end-to-end First Vertical Slice)
 - what is intentionally out of scope
 
 Ask the student to approve or correct the plan. Do not show final implementation code.
@@ -146,26 +153,30 @@ Status: CONCEPT_GATE_PENDING
 
 Goal: let the student choose the implementation split before execution.
 
-Read `references/student-capability-gates.md` and check `Learning/Student-Mastery.md` when it exists. Update `Learning/Current-Phase.md` when present.
+Read `references/student-capability-gates.md` and check `Learning/Student-Mastery.md` when it exists (including `First Vertical Slice Gate`, defaulting to `Pending` if missing or lacking concrete project files in `Verified Slice Reference`). Update `Learning/Current-Phase.md` when present.
 
-Present the next slice as a compact change list and offer the 3 ownership choices:
+**First Vertical Slice Gate Check (Mandatory for Production Code):**
+- **If `First Vertical Slice Gate` is `Pending`:** Options 2 and 3 for production code are **locked**. Present Option 1 only, keep production implementation under `Good student practice:`, and mark `Agent-safe routine work: Locked until First Vertical Slice Gate is Passed`. (Unit tests are **not** locked by this gate and still follow `includeTests` / `testManagementMode`).
+- **If `First Vertical Slice Gate` is `Passed`:** Present the 3 ownership choices below, offering routine production wiring as agent-owned only for concepts recorded with both verified evidence tracks and `Routine eligibility: Yes`.
+
+Present the next slice as a compact change list and offer the applicable ownership choices:
 
 Planned changes:
 - Good student practice: ...
 - Agent can scaffold: ...
-- Agent-safe routine work: ...
+- Agent-safe routine work: ... (or Locked until First Vertical Slice Gate is Passed)
 - Shared review: ...
 - Testing plan: ...
 
-Choose one:
+Choose one (when First Vertical Slice Gate is Passed; if Pending, only Option 1 is available for production code):
 1. Student implements the core logic with agent scaffold, hints, and review.
-2. Student implements selected core parts; agent handles approved routine wiring.
-3. Agent implements only parts whose relevant concepts are recorded as routine-eligible; student explains and approves the test plan.
+2. Student implements selected core parts; agent handles approved routine wiring. (Requires First Vertical Slice Gate: Passed)
+3. Agent implements only parts whose relevant concepts are recorded as routine-eligible; student explains and approves the test plan. (Requires First Vertical Slice Gate: Passed)
 
 Rules:
 - Default to Option 1 in Student Capability Mode.
-- Offer routine work as agent-owned only when `Learning/Student-Mastery.md` records both verified `Theory evidence` and student-authored `Applied coding evidence` (`Routine eligibility: Yes`) with a valid `Evidence source`.
-- Never offer "agent implements the whole agreed slice" when the slice contains crucial concepts lacking both evidence tracks. A student reply of `"do it"` or `"continue"` cannot override this.
+- Offer routine production work as agent-owned only when `First Vertical Slice Gate` is `Passed` AND `Learning/Student-Mastery.md` records both verified `Theory evidence` and student-authored `Applied coding evidence` (`Routine eligibility: Yes`) with a valid `Evidence source`.
+- Never offer "agent implements the whole agreed slice" when `First Vertical Slice Gate` is `Pending` or when the slice contains crucial concepts lacking both evidence tracks. A student reply of `"do it"` or `"continue"` cannot override this.
 - When `includeTests: true` (default in `.agents/MAUI-Agent-Mode.json`), align the testing plan with `testManagementMode` (`"combined"`: agent writes & explains core tests and offers selected tests to the student; `"agent"`: agent writes and documents the tests; `"student"`: agent coaches the student through Socratic dialogue to design and write the tests). When `includeTests: false`, ignore `testManagementMode` and omit unit-test tasks.
 - **Stage 4 Exit Contract:** Once the student selects a valid ownership option (1, 2, or 3) and approves test coverage (when `includeTests: true`), advance to `EXECUTION_AGENT`. While waiting for their selection:
 
@@ -235,6 +246,10 @@ Goal: verify the slice with concrete evidence and review 5-unit Bagrut progress 
 
 Read and execute the 12-point checklist and validation scripts in `references/maui-specialist-guardrails.md` and `references/bagrut-5u-requirements.md` (`dotnet build`, `dotnet test` / `Validate-Tests`, `Validate-Maui-*`, `Audit-DI`, `Validate-Bagrut-Compliance`, `Generate-Architecture-Diagrams` when architecture/navigation changed, `Generate-Learning-Book-Pdf.py`, and `Validate-Learning-Book`).
 - **Periodic Bagrut Progress Reminder & Opportunity Suggestion:** In your verification summary, briefly remind the student of their current status in `Learning/Bagrut-Compliance.md` (which rubric items are `IMPLEMENTED` vs. still `PLANNED`) and suggest 1-2 concrete, project-relevant ideas for the next slice to fulfill remaining `PLANNED` items.
+- **First Vertical Slice Gate Evaluation & Optional Classroom Check Recommendation (`studentCapabilityMode=true`):**
+  - If `First Vertical Slice Gate` is `Pending` and the verified slice (alone or combined with prior verified sub-slices) completes an end-to-end flow (`View <-> ViewModel <-> Service/Repository <-> Persistence, Server API, or Realtime Backend`, or `View <-> ViewModel <-> Service/Engine` for backend-free apps), immediately update `First Vertical Slice Gate: Passed` and record the concrete layer file paths in `Verified Slice Reference` in `Learning/Student-Mastery.md` and `Learning/Current-Phase.md` (unit tests are not required to unlock this gate when `includeTests: false`, and agent-written tests do not disqualify the slice).
+  - Include a brief, **non-blocking** pedagogical recommendation: now that the first vertical slice works end-to-end, this is a great moment to show it to the teacher in class (~5-minute live walkthrough / small live modification check) if desired. Never hold or block `First Vertical Slice Gate: Passed` waiting for teacher sign-off.
+  - If the slice only covers UI/ViewModel layers with in-memory mock data and has not yet connected to the project's persistence/backend layer, keep `First Vertical Slice Gate: Pending` and explain what end-to-end connection is still needed.
 
 - **Strict Evidence Rule & Mandatory Unit-Test + Visual + PDF Blocking Gate for `COMPLETE`:**
   - It is **strictly forbidden** to declare `Status: COMPLETE` until build, unit-test gate (when `includeTests: true`), guardrail checks, **AND one of the two visual documentation routes below plus PDF book compilation** have actually run and passed with concrete output evidence:
@@ -254,7 +269,7 @@ Read and execute the 12-point checklist and validation scripts in `references/ma
     3. **Mandatory Visual Architecture & UML Diagrams + PDF Compilation Exit Condition (applies to BOTH routes):**
        - Run `.\Scripts\Generate-Architecture-Diagrams.ps1` (or `.sh` / `.py`) to generate both the `.mmd` sources (`Learning/Diagrams/Screen-Flow.mmd`, `Learning/Diagrams/Architecture-UML.mmd`) **AND the rendered visual PNG images** (`Learning/Images/Screen-Flow.png` and `Learning/Images/Architecture-UML.png`).
        - Run `python .\Scripts\Generate-Learning-Book-Pdf.py` (which automatically embeds the Architecture & UML PNGs and screen guides) and `.\Scripts\Validate-Learning-Book.ps1` (or `./Scripts/Validate-Learning-Book.sh`).
-       - **`Status: COMPLETE` Exit Condition:** `Status: COMPLETE` is permitted **ONLY** when `Learning/MAUI-Learning-Book.pdf` physically exists and is up to date, `Learning/Images/` contains Android/mobile visual images for every screen plus `Screen-Flow.png` and `Architecture-UML.png`, and `Learning/MAUI-Learning-Book.validation.json` reports `"passed": true`. Never claim `Status: COMPLETE` if the PDF or screen/diagram images were not generated or if any check failed.
+       - **`Status: COMPLETE` Exit Condition:** `Status: COMPLETE` is permitted **ONLY** when `Docs/MAUI-Learning-Book.pdf` physically exists and is up to date, `Learning/Images/` contains Android/mobile visual images for every screen plus `Screen-Flow.png` and `Architecture-UML.png`, and `Learning/MAUI-Learning-Book.validation.json` reports `"passed": true`. Never claim `Status: COMPLETE` if the PDF or screen/diagram images were not generated or if any check failed.
 - Use `Status: READY_TO_VERIFY` when code, guides, and HTML mockups are complete but terminal/script execution cannot run in the current environment and must be run locally by the student.
 - Use `Status: BLOCKED` when any build, test, guardrail check, or learning-book PDF/image validation fails and requires fixes.
 
@@ -279,7 +294,7 @@ Status: COMPLETE
     1. Create the HTML visual model `Learning/Mockups/<ScreenName>.html`.
     2. Run `python .\Scripts\Capture-Mockup-Blocks.py` to generate screen images in `Learning/Images/`.
     3. Embed the images in `Learning/Guides/*.md`.
-    4. Run `python .\Scripts\Generate-Learning-Book-Pdf.py` and `.\Scripts\Validate-Learning-Book.ps1` (or `.sh`), verifying that `Learning/MAUI-Learning-Book.pdf` exists and `Learning/MAUI-Learning-Book.validation.json` passes before declaring `Status: COMPLETE`.
+    4. Run `python .\Scripts\Generate-Learning-Book-Pdf.py` and `.\Scripts\Validate-Learning-Book.ps1` (or `.sh`), verifying that `Docs/MAUI-Learning-Book.pdf` exists and `Learning/MAUI-Learning-Book.validation.json` passes before declaring `Status: COMPLETE`.
 - **Pedagogical Bug Hand-Off in Student Capability Mode (`studentCapabilityMode=true`)**: If `MAUI DevFlow` reveals a UI or binding defect in student-owned code, the agent MUST NOT auto-fix the student's `.xaml` or `.cs` files. Report the exact visual-tree finding and screenshot to the student, explain what failed, and end with `Status: BLOCKED` or `Status: WAITING_FOR_STUDENT` so the student fixes the code.
 - **Strict Precedence over External MAUI Skills (`maui ai init` / `dotnet/maui-labs`)**: If external skills from [`dotnet/maui-labs`](https://github.com/dotnet/maui-labs) are installed, `maui-k12-baton-workflow` rules take strict precedence (never use `[ObservableProperty]`, `[RelayCommand]`, or `ObservableObject`, and never bypass baton stages).
 
@@ -287,9 +302,9 @@ Status: COMPLETE
 
 Maintain these project files when present:
 
-1. **`Learning/Current-Phase.md`**: Track `Feature`, `Phase number`, `Phase title`, `Primary concept`, `Workflow stage`, `Baton owner`, `Student decisions so far`, `Open planning questions`, `Approved plan`, `Concept gate`, `Theory evidence`, `Applied coding evidence`, `Routine eligibility`, `Ownership split`, `Agent-owned changes`, `Student-owned tasks`, `Verification`, `Completion criteria`, and `Status`.
+1. **`Learning/Current-Phase.md`**: Track `Feature`, `Phase number`, `Phase title`, `Primary concept`, `Workflow stage`, `Baton owner`, `First Vertical Slice Gate`, `Student decisions so far`, `Open planning questions`, `Approved plan`, `Concept gate`, `Theory evidence`, `Applied coding evidence`, `Routine eligibility`, `Ownership split`, `Agent-owned changes`, `Student-owned tasks`, `Verification`, `Completion criteria`, and `Status`.
    - Valid `Status` values: `PLANNING_WITH_STUDENT`, `PLAN_APPROVAL_PENDING`, `CONCEPT_GATE_PENDING`, `OWNERSHIP_SELECTION_PENDING`, `EXECUTING_AGENT_PORTION`, `WAITING_FOR_STUDENT`, `CODE_LEARNING_REVIEW_PENDING`, `LEARNING_REVIEW_WITH_STUDENT`, `READY_TO_VERIFY`, `COMPLETE`, `BLOCKED`.
-2. **`Learning/Student-Mastery.md`**: Track MAUI concepts (`Models`, `Properties`, `INotifyPropertyChanged`, `ObservableCollection`, `XAML binding`, `Commands`, `CanExecute`, `async/await`, `DI`, `Shell navigation`, `validation`, `testing`) across levels (`Not introduced`, `Practicing`, `Understands`, `Can work independently`) using the canonical structured entries in `references/student-capability-gates.md`.
+2. **`Learning/Student-Mastery.md`**: Track the project-level gate (`First Vertical Slice Gate: Pending / Passed` + concrete files in `Verified Slice Reference`) alongside MAUI concepts (`Models`, `Properties`, `INotifyPropertyChanged`, `ObservableCollection`, `XAML binding`, `Commands`, `CanExecute`, `async/await`, `DI`, `Shell navigation`, `validation`, `testing`) across levels (`Not introduced`, `Practicing`, `Understands`, `Can work independently`) using the canonical structured entries in `references/student-capability-gates.md`.
 3. **`Learning/Bagrut-Compliance.md`**: Track Ministry of Education 5-unit (883589) mandatory and elective requirements (`PLANNED` during development, `IMPLEMENTED` with file paths once coded, verified via `Validate-Bagrut-Compliance`).
 4. **`Learning/AI-And-External-Code-Attribution.md`**: Dedicated log for all AI-generated or externally imported code blocks, student modifications, oral-exam talking points, and APA bibliography entries (keeping `.cs` and `.xaml` source files free of AI-attribution comments).
 5. **`Learning/Test-Documentation.md`**: Dedicated Hebrew documentation (with English code identifiers) of all xUnit tests in `<AppName>.Tests`, their Arrange-Act-Assert scenarios, target logic components (`ViewModel` / `Service` / `Converter`), authorship (`Agent` / `Student` / `Combined`), and oral-exam explanation points (mandatory whenever `includeTests: true`).
@@ -313,7 +328,7 @@ When `.agents/MAUI-Agent-Mode.json` explicitly sets `"studentCapabilityMode": fa
 - Start every response with the plain-text line: `Mode: MAXIMIZE CODE GENERATED`.
 - Batch implementation across layers (`Model + ViewModel + View`, `Service + DI`, `navigation + routes`, `tests + fixes`, `styles/resources`) without stopping for `CONCEPT_TUTOR` or `OWNERSHIP_NEGOTIATOR` gates.
 - **Mandatory Unit Testing Override & Test Documentation (`includeTests: true`):** When `includeTests: true` (default), ignore `testManagementMode` — the test author is **ALWAYS `"agent"`**. Automatically provision `<AppName>.Tests` (`.\Scripts\Ensure-Test-Project.ps1` / `.sh` if not yet present, adding plain `net10.0` or `net11.0` to the MAUI `.csproj` `<TargetFrameworks>`), write xUnit tests covering every new logic component (`>= 1` test per new `Converter` / `ViewModel` / `Service`), and document all executed tests in **`Learning/Test-Documentation.md`**. (If `includeTests: false`, skip test creation and ignore `testManagementMode`).
-- **Mandatory Visual, Test & PDF Pipeline in Code Generation Mode:** Batching across layers MUST include the visual documentation pipeline: writing the screen code, generating its visual artifact (DevFlow live capture or HTML mockup + `Capture-Mockup-Blocks.py`), embedding the images in the guide (`Learning/Guides/<ScreenName>-Guide.md`), and running `Generate-Learning-Book-Pdf.py` + `Validate-Learning-Book.ps1/.sh`. Never declare `Status: COMPLETE` until `dotnet build` succeeds, `dotnet test` (`Validate-Tests.ps1/.sh`) passes with `Failed == 0` and `Passed >= 1` (`>= 1` test per new `Converter` / `ViewModel` / `Service` when `includeTests: true`, plus updated `Learning/Test-Documentation.md`), AND the PDF learning book (`Learning/MAUI-Learning-Book.pdf` + `Learning/MAUI-Learning-Book.validation.json`) is compiled and validated.
+- **Mandatory Visual, Test & PDF Pipeline in Code Generation Mode:** Batching across layers MUST include the visual documentation pipeline: writing the screen code, generating its visual artifact (DevFlow live capture or HTML mockup + `Capture-Mockup-Blocks.py`), embedding the images in the guide (`Learning/Guides/<ScreenName>-Guide.md`), and running `Generate-Learning-Book-Pdf.py` + `Validate-Learning-Book.ps1/.sh`. Never declare `Status: COMPLETE` until `dotnet build` succeeds, `dotnet test` (`Validate-Tests.ps1/.sh`) passes with `Failed == 0` and `Passed >= 1` (`>= 1` test per new `Converter` / `ViewModel` / `Service` when `includeTests: true`, plus updated `Learning/Test-Documentation.md`), AND the PDF learning book (`Docs/MAUI-Learning-Book.pdf` + `Learning/MAUI-Learning-Book.validation.json`) is compiled and validated.
 - Still strictly enforce `references/maui-specialist-guardrails.md` (Vanilla C# MVVM without `[ObservableProperty]` / `[RelayCommand]` source generators, approved SQLite stack, no obsolete APIs, no `Page.IsBusy`, no `.Result`/`.Wait()`, constructor DI, Hebrew learning documentation, and verification before claiming `COMPLETE`).
 - Update `Learning/Current-Phase.md` when present so project state stays accurate.
 - **Mandatory Closing Footer in Code Generation Mode (plain-text lines at end of response):**

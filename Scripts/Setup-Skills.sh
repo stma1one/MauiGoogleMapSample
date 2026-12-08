@@ -72,6 +72,7 @@ Primary concept:
 Concepts needed now:
 Workflow stage:
 Baton owner:
+First Vertical Slice Gate: Pending
 Student decisions so far:
 Open planning questions:
 Approved plan:
@@ -104,6 +105,14 @@ Rules:
 - `Applied coding evidence`: the student independently authors or materially modifies a meaningful code block, then explains and verifies it in `CODE_LEARNING_REVIEWER`. Agent-generated code, copied code, approval, or explaining agent-written code never count.
 - `Evidence source`: must name the actual student-authored file/method or checkpoint in this project. If `Evidence source` is `None` or unverifiable, `Routine eligibility` must be `No`.
 - Only mark `Level: Can work independently` and `Routine eligibility: Yes` after both evidence tracks are recorded for the same concept.
+- Keep `Options 2 & 3` (agent-owned routine production code) locked until `First Vertical Slice Gate` is `Passed` with concrete end-to-end project files in `Verified Slice Reference`. (Unit tests are not locked by this gate and follow `includeTests` / `testManagementMode`).
+
+## Project Gate Status
+
+```text
+First Vertical Slice Gate: Pending
+Verified Slice Reference: None (Requires concrete files across 1 verified end-to-end slice: View -> ViewModel -> Service -> Persistence/Server/Realtime Backend)
+```
 
 ## Concept Records
 
@@ -344,7 +353,7 @@ Submission Date (תאריך הגשה): [TBD]
 | `DOC-5` | מדריך למשתמש (התקנה, אמולטורים, אופן הפעלה, הודעות Alert ואילוצים) | `PLANNED` | `Learning/MAUI-Learning-Book.md` |
 | `DOC-6` | סיכום אישי / רפלקציה (חצי עמוד עד עמוד לפי 7 נקודות המחוון) | `PLANNED` | `Learning/MAUI-Learning-Book.md` |
 | `DOC-7` | ביבליוגרפיה בפורמט APA + טבלת שקיפות קוד AI ומקורות חיצוניים | `PLANNED` | `Learning/AI-And-External-Code-Attribution.md` |
-| `DOC-8` | נספחים (תדפיס טקסט מסודר של קוד המחלקות עם הערות תיעוד, ללא צילומי מסך של קוד) | `PLANNED` | `Learning/MAUI-Learning-Book.pdf` |'
+| `DOC-8` | נספחים (תדפיס טקסט מסודר של קוד המחלקות עם הערות תיעוד, ללא צילומי מסך של קוד) | `PLANNED` | `Docs/MAUI-Learning-Book.pdf` |'
 
 write_if_missing "$ROOT/Learning/AI-And-External-Code-Attribution.md" '# יומן שקיפות קוד AI, מקורות חיצוניים וביבליוגרפיה (APA)
 
@@ -379,7 +388,11 @@ write_if_missing "$ROOT/Learning/AI-And-External-Code-Attribution.md" '# יומ�
 4. Versluis, G. [.NET]. (2026, November 13). *Beyond Code Generation: Give AI Eyes and Hands for .NET MAUI* [Video]. YouTube. http://www.youtube.com/watch?v=-3ClD7BHbLU
 5. Google. (2026). *Google GenAI .NET SDK (`Google.GenAI`) documentation*. Google APIs. https://googleapis.github.io/dotnet-genai/
 6. Microsoft. (2026). *.NET MAUI Map control (`Microsoft.Maui.Controls.Maps`) documentation*. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0
-7. Google. (2026). *שימוש במפתחות API עם Maps SDK ל-Android (Get an API Key)*. Google Developers. https://developers.google.com/maps/documentation/android-sdk/get-api-key?hl=he'
+7. Google. (2026). *שימוש במפתחות API עם Maps SDK ל-Android (Get an API Key)*. Google Developers. https://developers.google.com/maps/documentation/android-sdk/get-api-key?hl=he
+8. Microsoft. (2026). *.NET MAUI Graphics (`Microsoft.Maui.Graphics`) documentation*. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/maui/user-interface/graphics/?view=net-maui-10.0
+9. Microsoft. (2026). *.NET MAUI GraphicsView control documentation*. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/graphicsview?view=net-maui-10.0
+10. Microsoft. (2026). *Draw graphical objects in .NET MAUI (`ICanvas`)*. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/maui/user-interface/graphics/draw?view=net-maui-10.0
+11. Microsoft. (2026). *Microsoft.Extensions.AI (`IChatClient`) documentation*. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai'
 
 sync_skill_clean() {
     local src="$1"
