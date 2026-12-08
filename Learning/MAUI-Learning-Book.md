@@ -17,7 +17,7 @@
   * `MauiGoogleMapSample/MainPage.xaml` ו-`MainPage.xaml.cs`.
   * `MauiGoogleMapSample.Tests/MapConfigurationValidatorTests.cs` ו-`SetupStatusViewModelTests.cs`.
   * מדריך ומשימה לתלמיד ב-PDF: `MauiGoogleMapSample/Docs/01-Setup-And-Permissions.pdf` ו-`MauiGoogleMapSample/Docs/Assignments/01-Setup-And-Permissions-Assignment.pdf`.
-* **ראו פירוט מלא ותצוגת מסך בפרק:** [שלב 1 — הגדרות והרשאות (`MainPage`)](Guides/MainPage-Guide.md)
+* **ראו פירוט מלא ותצוגת מסך בפרק:** [שלב 1 — הגדרות והרשאות (`MainPage`)](01-Setup-And-Permissions.pdf)
 
 ---
 
@@ -33,7 +33,7 @@
   * `MauiGoogleMapSample/AppShell.xaml` ו-`MauiProgram.cs` (רישום Fluent Builder)
   * `MauiGoogleMapSample.Tests/CoffeeRegionServiceTests.cs` ו-`MapDisplayViewModelTests.cs`
   * מסמכי PDF לתלמיד: `MauiGoogleMapSample/Docs/02-Map-Display-And-Types.pdf` ו-`MauiGoogleMapSample/Docs/Assignments/02-Map-Display-Assignment.pdf`.
-* **ראו פירוט מלא ותצוגת מסך בפרק:** [שלב 2 — תצוגת מפה (`MapDisplayPage`)](Guides/MapDisplayPage-Guide.md)
+* **ראו פירוט מלא ותצוגת מסך בפרק:** [שלב 2 — תצוגת מפה (`MapDisplayPage`)](02-Map-Display-And-Types.pdf)
 
 ---
 
@@ -41,7 +41,7 @@
 
 * **מטרת השלב:** הצגת תחנות קפה כסיכות `<maps:Pin>` באמצעות `ItemsSource` ו-`ItemTemplate`, סינון חי, וטיפול ב-`MarkerClicked` ו-`InfoWindowClicked` (עם `DisplayAlertAsync`).
 * **מסמכי PDF לתלמיד:** `MauiGoogleMapSample/Docs/03-Pins-And-Callouts.pdf` ו-`MauiGoogleMapSample/Docs/Assignments/03-Pins-And-Callouts-Assignment.pdf`.
-* **ראו פירוט ותצוגת מסך בפרק:** [שלב 3 — סיכות (`CoffeePinsPage`)](Guides/CoffeePinsPage-Guide.md)
+* **ראו פירוט ותצוגת מסך בפרק:** [שלב 3 — סיכות (`CoffeePinsPage`)](03-Pins-And-Callouts.pdf)
 
 ---
 
@@ -49,7 +49,7 @@
 
 * **מטרת השלב:** בקשת `Permissions.LocationWhenInUse`, קריאת `Geolocation`, הצגת `IsShowingUser`, חישוב תחנת הקפה הקרובה ביותר, ובדיקות יחידה עם `FakeLocationService`.
 * **מסמכי PDF לתלמיד:** `MauiGoogleMapSample/Docs/04-GPS-And-User-Location.pdf` ו-`MauiGoogleMapSample/Docs/Assignments/04-GPS-And-User-Location-Assignment.pdf`.
-* **ראו פירוט ותצוגת מסך בפרק:** [שלב 4 — מיקום GPS (`UserLocationPage`)](Guides/UserLocationPage-Guide.md)
+* **ראו פירוט ותצוגת מסך בפרק:** [שלב 4 — מיקום GPS (`UserLocationPage`)](04-GPS-And-User-Location.pdf)
 
 ---
 
@@ -57,4 +57,4 @@
 
 * **מטרת השלב:** ציור `Polyline` (מסלול סיור קפה) ו-`Circle` (אזור משלוח) מעל `Map.MapElements`, חישוב מרחק מסלול כולל, ושליטה בשכבות דרך MVVM ו-`ICommand.CanExecute`.
 * **מסמכי PDF לתלמיד:** `MauiGoogleMapSample/Docs/05-Shapes-And-Routes.pdf` ו-`MauiGoogleMapSample/Docs/Assignments/05-Shapes-And-Routes-Assignment.pdf`.
-* **ראו פירוט ותצוגת מסך בפרק:** [שלב 5 — מסלולים וצורות (`CoffeeRoutesPage`)](Guides/CoffeeRoutesPage-Guide.md)
+* **ראו פירוט ותצוגת מסך בפרק:** [שלב 5 — מסלולים וצורות (`CoffeeRoutesPage`)](05-Shapes-And-Routes.pdf)
