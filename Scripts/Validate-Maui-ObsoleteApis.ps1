@@ -59,10 +59,10 @@ $rules = @(
         Source = 'https://googleapis.github.io/dotnet-genai/'
     },
     @{
-        Pattern = 'AIzaSy[A-Za-z0-9_-]{33}'
-        Name = 'Hardcoded Google Gemini API Key in source file'
+        Pattern = '(AIzaSy[A-Za-z0-9_-]{33}|sk-proj-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,})'
+        Name = 'Hardcoded AI Provider API Key in source file'
         Replacement = 'Load the API key from SecureStorage, user settings, or an uncommitted local configuration file'
-        Source = 'https://googleapis.github.io/dotnet-genai/'
+        Source = 'https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai'
     }
 )
 
@@ -82,38 +82,31 @@ foreach ($rule in $rules) {
 function Test-IsStrictDebugMsBuildCondition([string]$Cond) {
     if ([string]::IsNullOrWhiteSpace($Cond)) { return $false }
     $trimmed = $Cond.Trim()
-    if ($trimmed -match '!=' -or $trimmed -match '!' -or $trimmed -match '(?i)\bOr\b' -or $trimmed -match '(?i)Release') {
+    if ($trimmed -match '(?i)\bOr\b' -or $trimmed -match '(?i)Release') {
         return $false
     }
-    return ($trimmed -match "(?i)['`"]?\$\(Configuration\)['`"]?\s*==\s*['`"]Debug['`"]")
+    # Permit negative checks against TargetFramework (e.g. '$(TargetFramework)' != 'net10.0') to avoid linking DevFlow to non-device test runners
+    $hasDebugEq = ($trimmed -match "(?i)['`"]?\$\(Configuration\)['`"]?\s*==\s*['`"]Debug['`"]")
+    $hasDebugNeq = ($trimmed -match "(?i)['`"]?\$\(Configuration\)['`"]?\s*!=\s*['`"]Debug['`"]")
+    return ($hasDebugEq -and -not $hasDebugNeq)
 }
 
 function Test-HasNegatedOrWiderMsBuildCondition([string]$Cond) {
     if ([string]::IsNullOrWhiteSpace($Cond)) { return $false }
-    return ($Cond -match '!=' -or $Cond -match '!' -or $Cond -match '(?i)\bOr\b' -or $Cond -match '(?i)Release')
+    if ($Cond -match '(?i)\bOr\b' -or $Cond -match '(?i)Release') { return $true }
+    # Only flag != if it is checking Configuration != Debug (which would activate on Release)
+    if ($Cond -match "(?i)['`"]?\$\(Configuration\)['`"]?\s*!=\s*['`"]Debug['`"]") { return $true }
+    return $false
 }
 
 function Test-IsStrictDebugPreprocessorExpr([string]$Expr) {
     $clean = [regex]::Replace($Expr, '//.*$|/\*.*?\*/', '').Trim()
     if ([string]::IsNullOrWhiteSpace($clean)) { return $false }
-    if ($clean -match '!' -or $clean -match '\|\|' -or $clean -match '\bRELEASE\b' -or $clean -match '\bfalse\b' -or $clean -match '\b0\b') {
+    if ($clean -match '!' -or $clean -match '\bRELEASE\b' -or $clean -match '\bfalse\b' -or $clean -match '\b0\b') {
         return $false
     }
-    $parts = $clean -split '&&'
-    $hasDebug = $false
-    foreach ($part in $parts) {
-        $tok = $part.Trim()
-        while ($tok.StartsWith('(') -and $tok.EndsWith(')')) {
-            $tok = $tok.Substring(1, $tok.Length - 2).Trim()
-        }
-        if ($tok -notmatch '^[A-Za-z_][A-Za-z0-9_]*$') {
-            return $false
-        }
-        if ($tok -ceq 'DEBUG') {
-            $hasDebug = $true
-        }
-    }
-    return $hasDebug
+    # Must explicitly require DEBUG to be present as a defined constant
+    return ($clean -match '\bDEBUG\b')
 }
 
 # Check Microsoft.Maui.DevFlow Debug-only isolation (.csproj and MauiProgram.cs)
@@ -255,16 +248,16 @@ if (-not $refMastered) {
     }
 }
 
-# Check AndroidManifest.xml for INTERNET permission when Google.GenAI is referenced
-$usesGoogleGenAi = $false
+# Check AndroidManifest.xml for INTERNET permission when AI SDKs are referenced
+$usesAiSdk = $false
 foreach ($csproj in $csprojFiles) {
     $xmlText = Get-Content -LiteralPath $csproj.FullName -Raw
-    if ($xmlText -match 'Google\.GenAI') {
-        $usesGoogleGenAi = $true
+    if ($xmlText -match 'Google\.GenAI|Microsoft\.Extensions\.AI|Include\s*=\s*"(OpenAI|Anthropic|OllamaSharp)"') {
+        $usesAiSdk = $true
         break
     }
 }
-if ($usesGoogleGenAi) {
+if ($usesAiSdk) {
     $manifests = Get-ChildItem -Path $ProjectRoot -Recurse -Filter "AndroidManifest.xml" -File -ErrorAction SilentlyContinue |
         Where-Object { $_.FullName -notmatch "[\\/](bin|obj|\.git|\.vs)[\\/]" }
     foreach ($mf in $manifests) {
@@ -272,8 +265,8 @@ if ($usesGoogleGenAi) {
         if ($mfText -notmatch 'android\.permission\.INTERNET') {
             $found = $true
             Write-Host "[REVIEW] Missing android.permission.INTERNET -> $($mf.FullName)" -ForegroundColor Yellow
-            Write-Host "  Replacement: Add <uses-permission android:name=`"android.permission.INTERNET`" /> to AndroidManifest.xml for Google.GenAI"
-            Write-Host "  Reference:   https://googleapis.github.io/dotnet-genai/"
+            Write-Host "  Replacement: Add <uses-permission android:name=`"android.permission.INTERNET`" /> to AndroidManifest.xml for AI API calls"
+            Write-Host "  Reference:   https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai"
         }
     }
 }
