@@ -990,10 +990,26 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
       margin: 24px 0;
     }}
 
+    .pdf-watermark {{
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-size: 24pt;
+      font-weight: 700;
+      color: rgba(62, 39, 35, 0.075);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9999;
+      direction: rtl;
+      user-select: none;
+    }}
+
     {pygments_css}
   </style>
 </head>
 <body>
+  <div class="pdf-watermark">נוצר על ידי טל סימון - tal.simon@gmail.com</div>
 
   <!-- Cover Page -->
   <div class="cover-page">
@@ -1002,6 +1018,7 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
     <div class="cover-subtitle">{cover_subtitle}</div>
     <div class="cover-divider"></div>
     <div class="cover-meta">
+      <p><strong>מחבר:</strong> טל סימון (tal.simon@gmail.com)</p>
       <p><strong>פרויקט יישום:</strong> {app_label}</p>
       <p><strong>ארכיטקטורה:</strong> {architecture}</p>
       <p><strong>טכנולוגיות:</strong> {technologies}</p>
@@ -1226,11 +1243,10 @@ def main():
     else:
         combined_md = f"# ספר הלמידה – {project_info['app_name']}\n\n"
 
-    # Auto-embed clean visual Architecture & UML PNG diagrams once (never append Architecture-Diagram-Prompts.md)
+    # Auto-embed clean visual Screen Flow & UML PNG diagrams once (skip redundant vertical Architecture-Overview.png)
     images_dir = learning_dir / "Images"
     if images_dir.is_dir():
         diagram_candidates: list[tuple[str, str]] = [
-            ("Architecture-Overview.png", "מבט-על על הארכיטקטורה"),
             ("Screen-Flow.png", "תרשים זרימת מסכים (Screen Flow)"),
         ]
         for uml_png in sorted(images_dir.glob("Architecture-UML*.png")):
@@ -1242,10 +1258,18 @@ def main():
             if (images_dir / fname).is_file() and fname not in combined_md
         ]
         if missing_diagrams:
-            parts = ["\n\n---\n\n# תרשימי ארכיטקטורה ומחלקות (Architecture & UML)\n"]
+            parts = ["\n\n---\n\n# תרשימי זרימת מסכים ומחלקות (Screen Flow & UML)\n"]
             for fname, title in missing_diagrams:
                 parts.append(f"\n## {title}\n\n![{title}](Images/{fname})\n")
             combined_md += "".join(parts)
+
+    # Auto-discover all full stage docs in Learning/Docs/ (excluding Assignments/)
+    stage_docs_dir = learning_dir / "Docs"
+    if stage_docs_dir.is_dir():
+        for doc_path in sorted(stage_docs_dir.glob("*.md")):
+            print(f"Discovered stage doc: {doc_path.name}")
+            doc_content = doc_path.read_text(encoding="utf-8")
+            combined_md += "\n\n---\n\n" + doc_content
 
     # Auto-discover all guides in Learning/Guides/ (excluding README index)
     if guides_dir.exists():
