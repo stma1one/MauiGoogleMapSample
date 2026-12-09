@@ -6,6 +6,7 @@ obj/
 .vs/
 *.user
 *.suo
-
+# Local Api Keys & sensitive data (never commit these to source control)
+Secret.props
 # OS-generated files
 .DS_Store

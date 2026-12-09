@@ -2,12 +2,11 @@
 
 Use this template as a structure, not as filler. Remove sections that do not help the current student, but never invent project facts to fill them. Write explanations in Hebrew while keeping code and technical identifiers in English.
 
-**Pedagogical Rules (Non-Negotiable — see also `references/docs-quality-standards.md`):**
-- Always open with `## המטרה והזרימה` (what the user gets -> numbered step-by-step flow -> what we build in code), followed by a layer/block visual diagram under the section heading.
-- **Explain Before Code & Dedicated Class Tables:** Always explain Why-before-How (`מטרת המחלקה / הפעולה`) and place a dedicated per-class member table (`### שדות, תכונות ופעולות ב-<ClassName>`) **above** its code block (never after code, never merged across classes).
-- **Diff Highlighting:** When editing existing files, omit unchanged lines (`// ... הושמט לצורך בהירות`) and highlight only newly added lines (stripping raw `[+]` markers before PDF rendering).
-- **Keep Guides Student-Facing:** Never mention internal agent infrastructure (`MAUI-Agent-Mode.json`, `maui-k12-baton-workflow`, `Baton Stage`, `Workflow Stage:`) or paste raw `@startuml` / Mermaid blocks into rendered PDFs.
-- **Close with `קריאה נוספת` & `שאלות בקרה`:** Include verified official documentation links and 2–3 short classroom control questions at the end of every stage.
+**Pedagogical Rules (Non-Negotiable):**
+- Always open with `## המטרה והזרימה` (what the user gets -> numbered step-by-step flow -> what we build in code).
+- **Explain Before Code & Dedicated Class Member Tables:** Always introduce and explain new C#/XAML types, attributes, or patterns *before* showing the code block. Give every class its own dedicated member table (`### שדות, תכונות ופעולות ב-<ClassName>`) placed **above** its code block — never after code and never merged across multiple classes.
+- **Diff Highlighting for Edits to Existing Files:** When showing edits to an existing file (such as `AppShell.xaml`, `MauiProgram.cs`, or a DI extension file), omit unchanged context with `// ... הושמט לצורך בהירות` and highlight **only** the newly added lines using `<mark>...</mark>` inside a print-safe `<pre>` block (never raw `// [+]` or `<!-- [+] -->` markers).
+- **Keep Guides Student-Facing:** Never mention internal agent infrastructure (`MAUI-Agent-Mode.json`, `maui-k12-baton-workflow`, `Baton Stage`, `Workflow Stage:`) or paste raw `@startuml` blocks inside student guides.
 
 ```markdown
 # <Feature or Screen> – <student-facing title>
@@ -48,10 +47,16 @@ Use this template as a structure, not as filler. Remove sections that do not hel
 
 `<actual file path>` – <View, ViewModel, Model, or Service rationale>.
 
+### שדות, תכונות ופעולות ב-`<ClassName>` (Class member table — ALWAYS above code)
+
+| רכיב (`Member`) | סוג (`Field / Property / Method`) | תפקיד במחלקה |
+| :--- | :--- | :--- |
+| `<memberName>` | `<Property / Method>` | <brief Hebrew explanation of purpose> |
+
 ### השינוי הקטן בקוד (Small code change)
 
 ```xml
-<!-- Include only this block. Mark unchanged context instead of pasting the whole file. -->
+<!-- Include only this block. For edits to existing files, omit unchanged lines with '// ... הושמט לצורך בהירות' and highlight newly added lines with <mark>...</mark> inside a <pre> block. -->
 ```
 
 ![Block 1 HTML model](../Images/<ScreenName>-block1-<name>.png)
