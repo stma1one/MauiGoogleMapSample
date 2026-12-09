@@ -3,7 +3,7 @@
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **ענף Git (Branch):** `stage/04-gps-and-user-location`  
 > **קהל יעד:** תלמידים מתחילים בפיתוח אפליקציות מובייל (.NET MAUI)  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן שורות חדשות שיש להוסיף לתוך קובץ קיים.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -261,44 +261,40 @@ private void OnMoveToRegionRequested(MapSpan span)
 
 ## 6. שלב ד' — מה מוסיפים ב-`MauiProgram.cs`?
 
-```csharp
-private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
+<pre class="diff-pre">private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
 {
-    builder.Services.AddSingleton<IMapConfigurationValidator, MapConfigurationValidator>();
-    builder.Services.AddSingleton<ICoffeeRegionService, CoffeeRegionService>();
-    builder.Services.AddSingleton<ICoffeeStationService, CoffeeStationService>();
-+   builder.Services.AddSingleton<ILocationService, LocationService>();
+    builder.Services.AddSingleton&lt;IMapConfigurationValidator, MapConfigurationValidator&gt;();
+    builder.Services.AddSingleton&lt;ICoffeeRegionService, CoffeeRegionService&gt;();
+    builder.Services.AddSingleton&lt;ICoffeeStationService, CoffeeStationService&gt;();
+<mark>  builder.Services.AddSingleton&lt;ILocationService, LocationService&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<SetupStatusViewModel>();
-    builder.Services.AddTransient<MapDisplayViewModel>();
-    builder.Services.AddTransient<CoffeePinsViewModel>();
-+   builder.Services.AddTransient<UserLocationViewModel>();
+    builder.Services.AddTransient&lt;SetupStatusViewModel&gt;();
+    builder.Services.AddTransient&lt;MapDisplayViewModel&gt;();
+    builder.Services.AddTransient&lt;CoffeePinsViewModel&gt;();
+<mark>  builder.Services.AddTransient&lt;UserLocationViewModel&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<MainPage>();
-    builder.Services.AddTransient<MapDisplayPage>();
-    builder.Services.AddTransient<CoffeePinsPage>();
-+   builder.Services.AddTransient<UserLocationPage>();
+    builder.Services.AddTransient&lt;MainPage&gt;();
+    builder.Services.AddTransient&lt;MapDisplayPage&gt;();
+    builder.Services.AddTransient&lt;CoffeePinsPage&gt;();
+<mark>  builder.Services.AddTransient&lt;UserLocationPage&gt;();</mark>
     return builder;
-}
-```
+}</pre>
 
 ### בתוך `AppShell.xaml` (הוספת שלב 4 לתפריט ה-Flyout):
-```xml
-    <FlyoutItem Title="שלב 3: סיכות (Pins)" Icon="icon_pins.png">
-        <ShellContent Title="שלב 3: סיכות" ContentTemplate="{DataTemplate views:CoffeePinsPage}" Route="CoffeePinsPage" />
-    </FlyoutItem>
-+   <FlyoutItem Title="שלב 4: מיקום GPS" Icon="icon_gps.png">
-+       <ShellContent Title="שלב 4: מיקום GPS" ContentTemplate="{DataTemplate views:UserLocationPage}" Route="UserLocationPage" />
-+   </FlyoutItem>
-```
+<pre class="diff-pre">    &lt;FlyoutItem Title=&quot;שלב 3: סיכות (Pins)&quot; Icon=&quot;icon_pins.png&quot;&gt;
+        &lt;ShellContent Title=&quot;שלב 3: סיכות&quot; ContentTemplate=&quot;{DataTemplate views:CoffeePinsPage}&quot; Route=&quot;CoffeePinsPage&quot; /&gt;
+    &lt;/FlyoutItem&gt;
+<mark>  &lt;FlyoutItem Title=&quot;שלב 4: מיקום GPS&quot; Icon=&quot;icon_gps.png&quot;&gt;</mark>
+<mark>      &lt;ShellContent Title=&quot;שלב 4: מיקום GPS&quot; ContentTemplate=&quot;{DataTemplate views:UserLocationPage}&quot; Route=&quot;UserLocationPage&quot; /&gt;</mark>
+<mark>  &lt;/FlyoutItem&gt;</mark></pre>
 
 ---
 

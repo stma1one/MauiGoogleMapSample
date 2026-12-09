@@ -98,7 +98,7 @@ code {
     unicode-bidi: embed;
     font-size: 9.2pt;
 }
-pre {
+pre:not(.diff-pre) {
     background: #0f172a;
     color: #e2e8f0;
     padding: 12px 14px;
@@ -111,21 +111,39 @@ pre {
     line-height: 1.5;
     page-break-inside: avoid;
 }
+pre.diff-pre {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 12px 14px;
+    border-radius: 8px;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, 'Courier New', monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 8.8pt;
+    line-height: 1.55;
+    page-break-inside: avoid;
+}
 pre code {
     background: transparent;
     color: inherit;
     padding: 0;
     display: block;
 }
-.code-add-line {
-    display: block;
-    background: rgba(34, 197, 94, 0.28);
-    border-left: 4px solid #4ade80;
-    color: #fef08a;
-    font-weight: 700;
-    padding: 1px 6px;
-    margin: 1px -6px;
+mark {
+    background: #fef08a;
+    color: #0f172a;
+    padding: 1px 4px;
     border-radius: 3px;
+    font-weight: 700;
+}
+pre.diff-pre mark {
+    display: inline-block;
+    width: calc(100% - 6px);
+    padding: 1px 4px;
+    margin: 1px 0;
 }
 table {
     width: 100%;

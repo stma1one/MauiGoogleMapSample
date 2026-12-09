@@ -3,7 +3,7 @@
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **ענף Git (Branch):** `stage/02-map-display-and-types`  
 > **קהל יעד:** תלמידים מתחילים בפיתוח אפליקציות מובייל (.NET MAUI)  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן שורות חדשות שיש להוסיף לתוך קובץ קיים.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -288,17 +288,15 @@ private void RequestMapMove()
 * `xmlns:models` — מאפשר לציין `x:DataType="models:CoffeeRegion"` בתוך רשימת הערים.
 * `xmlns:vm` — מאפשר לציין `x:DataType="vm:MapDisplayViewModel"` על כל הדף.
 
-```xml
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-+            xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
-+            xmlns:models="clr-namespace:MauiGoogleMapSample.Models"
-+            xmlns:vm="clr-namespace:MauiGoogleMapSample.ViewModels"
-             x:Class="MauiGoogleMapSample.Views.MapDisplayPage"
-+            x:DataType="vm:MapDisplayViewModel"
-+            FlowDirection="RightToLeft"
-             Title="{Binding Title}">
-```
+<pre class="diff-pre">&lt;ContentPage xmlns=&quot;http://schemas.microsoft.com/dotnet/2021/maui&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2009/xaml&quot;
+<mark>           xmlns:maps=&quot;http://schemas.microsoft.com/dotnet/2021/maui/maps&quot;</mark>
+<mark>           xmlns:models=&quot;clr-namespace:MauiGoogleMapSample.Models&quot;</mark>
+<mark>           xmlns:vm=&quot;clr-namespace:MauiGoogleMapSample.ViewModels&quot;</mark>
+             x:Class=&quot;MauiGoogleMapSample.Views.MapDisplayPage&quot;
+<mark>           x:DataType=&quot;vm:MapDisplayViewModel&quot;</mark>
+<mark>           FlowDirection=&quot;RightToLeft&quot;</mark>
+             Title=&quot;{Binding Title}&quot;&gt;</pre>
 
 ### צעד 2: חלוקת המסך ל-4 שורות עם `Grid`
 ```xml
@@ -471,38 +469,34 @@ public partial class MapDisplayPage : ContentPage
 ## 7. שלב ה' — מה מוסיפים ב-`MauiProgram.cs` וב-`AppShell.xaml`?
 
 ### בתוך `MauiProgram.cs` (השורות המודגשות מתווספות לקוד הקיים משלב 1):
-```csharp
-private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
+<pre class="diff-pre">private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
 {
-    builder.Services.AddSingleton<IMapConfigurationValidator, MapConfigurationValidator>();
-+   builder.Services.AddSingleton<ICoffeeRegionService, CoffeeRegionService>();
+    builder.Services.AddSingleton&lt;IMapConfigurationValidator, MapConfigurationValidator&gt;();
+<mark>  builder.Services.AddSingleton&lt;ICoffeeRegionService, CoffeeRegionService&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<SetupStatusViewModel>();
-+   builder.Services.AddTransient<MapDisplayViewModel>();
+    builder.Services.AddTransient&lt;SetupStatusViewModel&gt;();
+<mark>  builder.Services.AddTransient&lt;MapDisplayViewModel&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<MainPage>();
-+   builder.Services.AddTransient<MapDisplayPage>();
+    builder.Services.AddTransient&lt;MainPage&gt;();
+<mark>  builder.Services.AddTransient&lt;MapDisplayPage&gt;();</mark>
     return builder;
-}
-```
+}</pre>
 
 ### בתוך `AppShell.xaml` (הוספת פריט בתפריט ה-Flyout):
-```xml
-    <FlyoutItem Title="שלב 1: הגדרות והרשאות" Icon="icon_setup.png">
-        <ShellContent Title="שלב 1: הגדרות והרשאות" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
-    </FlyoutItem>
-+   <FlyoutItem Title="שלב 2: תצוגת מפה וסוגים" Icon="icon_map.png">
-+       <ShellContent Title="שלב 2: תצוגת מפה" ContentTemplate="{DataTemplate views:MapDisplayPage}" Route="MapDisplayPage" />
-+   </FlyoutItem>
-```
+<pre class="diff-pre">    &lt;FlyoutItem Title=&quot;שלב 1: הגדרות והרשאות&quot; Icon=&quot;icon_setup.png&quot;&gt;
+        &lt;ShellContent Title=&quot;שלב 1: הגדרות והרשאות&quot; ContentTemplate=&quot;{DataTemplate local:MainPage}&quot; Route=&quot;MainPage&quot; /&gt;
+    &lt;/FlyoutItem&gt;
+<mark>  &lt;FlyoutItem Title=&quot;שלב 2: תצוגת מפה וסוגים&quot; Icon=&quot;icon_map.png&quot;&gt;</mark>
+<mark>      &lt;ShellContent Title=&quot;שלב 2: תצוגת מפה&quot; ContentTemplate=&quot;{DataTemplate views:MapDisplayPage}&quot; Route=&quot;MapDisplayPage&quot; /&gt;</mark>
+<mark>  &lt;/FlyoutItem&gt;</mark></pre>
 
 ---
 

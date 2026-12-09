@@ -3,7 +3,7 @@
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **ענף Git (Branch):** `stage/03-pins-and-callouts`  
 > **קהל יעד:** תלמידים מתחילים בפיתוח אפליקציות מובייל (.NET MAUI)  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן שורות חדשות שיש להוסיף לתוך קובץ קיים.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -268,17 +268,15 @@ public MapSpan GetInitialMapSpan()
 ## 5. שלב ג' — בניית ה-XAML שלב אחר שלב (`Views/CoffeePinsPage.xaml`)
 
 ### צעד 1: הגדרת כותרת ה-`ContentPage` ומרחבי השמות (`xmlns`)
-```xml
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-+            xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
-+            xmlns:models="clr-namespace:MauiGoogleMapSample.Models"
-+            xmlns:vm="clr-namespace:MauiGoogleMapSample.ViewModels"
-             x:Class="MauiGoogleMapSample.Views.CoffeePinsPage"
-+            x:DataType="vm:CoffeePinsViewModel"
-+            FlowDirection="RightToLeft"
-             Title="{Binding Title}">
-```
+<pre class="diff-pre">&lt;ContentPage xmlns=&quot;http://schemas.microsoft.com/dotnet/2021/maui&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2009/xaml&quot;
+<mark>           xmlns:maps=&quot;http://schemas.microsoft.com/dotnet/2021/maui/maps&quot;</mark>
+<mark>           xmlns:models=&quot;clr-namespace:MauiGoogleMapSample.Models&quot;</mark>
+<mark>           xmlns:vm=&quot;clr-namespace:MauiGoogleMapSample.ViewModels&quot;</mark>
+             x:Class=&quot;MauiGoogleMapSample.Views.CoffeePinsPage&quot;
+<mark>           x:DataType=&quot;vm:CoffeePinsViewModel&quot;</mark>
+<mark>           FlowDirection=&quot;RightToLeft&quot;</mark>
+             Title=&quot;{Binding Title}&quot;&gt;</pre>
 
 ### צעד 2: חלוקת המסך ל-3 שורות (`Grid`) ושורת החיפוש (`Row 0`)
 ```xml
@@ -407,41 +405,37 @@ public partial class CoffeePinsPage : ContentPage
 ## 7. שלב ה' — מה מוסיפים ב-`MauiProgram.cs` וב-`AppShell.xaml`?
 
 ### בתוך `MauiProgram.cs`:
-```csharp
-private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
+<pre class="diff-pre">private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
 {
-    builder.Services.AddSingleton<IMapConfigurationValidator, MapConfigurationValidator>();
-    builder.Services.AddSingleton<ICoffeeRegionService, CoffeeRegionService>();
-+   builder.Services.AddSingleton<ICoffeeStationService, CoffeeStationService>();
+    builder.Services.AddSingleton&lt;IMapConfigurationValidator, MapConfigurationValidator&gt;();
+    builder.Services.AddSingleton&lt;ICoffeeRegionService, CoffeeRegionService&gt;();
+<mark>  builder.Services.AddSingleton&lt;ICoffeeStationService, CoffeeStationService&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<SetupStatusViewModel>();
-    builder.Services.AddTransient<MapDisplayViewModel>();
-+   builder.Services.AddTransient<CoffeePinsViewModel>();
+    builder.Services.AddTransient&lt;SetupStatusViewModel&gt;();
+    builder.Services.AddTransient&lt;MapDisplayViewModel&gt;();
+<mark>  builder.Services.AddTransient&lt;CoffeePinsViewModel&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<MainPage>();
-    builder.Services.AddTransient<MapDisplayPage>();
-+   builder.Services.AddTransient<CoffeePinsPage>();
+    builder.Services.AddTransient&lt;MainPage&gt;();
+    builder.Services.AddTransient&lt;MapDisplayPage&gt;();
+<mark>  builder.Services.AddTransient&lt;CoffeePinsPage&gt;();</mark>
     return builder;
-}
-```
+}</pre>
 
 ### בתוך `AppShell.xaml`:
-```xml
-    <FlyoutItem Title="שלב 2: תצוגת מפה וסוגים" Icon="icon_map.png">
-        <ShellContent Title="שלב 2: תצוגת מפה" ContentTemplate="{DataTemplate views:MapDisplayPage}" Route="MapDisplayPage" />
-    </FlyoutItem>
-+   <FlyoutItem Title="שלב 3: סיכות (Pins)" Icon="icon_pins.png">
-+       <ShellContent Title="שלב 3: סיכות" ContentTemplate="{DataTemplate views:CoffeePinsPage}" Route="CoffeePinsPage" />
-+   </FlyoutItem>
-```
+<pre class="diff-pre">    &lt;FlyoutItem Title=&quot;שלב 2: תצוגת מפה וסוגים&quot; Icon=&quot;icon_map.png&quot;&gt;
+        &lt;ShellContent Title=&quot;שלב 2: תצוגת מפה&quot; ContentTemplate=&quot;{DataTemplate views:MapDisplayPage}&quot; Route=&quot;MapDisplayPage&quot; /&gt;
+    &lt;/FlyoutItem&gt;
+<mark>  &lt;FlyoutItem Title=&quot;שלב 3: סיכות (Pins)&quot; Icon=&quot;icon_pins.png&quot;&gt;</mark>
+<mark>      &lt;ShellContent Title=&quot;שלב 3: סיכות&quot; ContentTemplate=&quot;{DataTemplate views:CoffeePinsPage}&quot; Route=&quot;CoffeePinsPage&quot; /&gt;</mark>
+<mark>  &lt;/FlyoutItem&gt;</mark></pre>
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **קהל יעד:** תלמידים שנתקלים לראשונה בקובץ `.gitignore`, קובצי תצורה מקומיים והזרקת משתנים ל-`AndroidManifest.xml`.  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן השורות המדויקות שעליכם **להוסיף**.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -76,15 +76,13 @@
 ### שלב א': חסימת `Secrets.props` בקובץ `.gitignore`
 פתחו את הקובץ `.gitignore` בתיקיית השורש של הפרויקט וודאו שהשורות הבאות קיימות בו:
 
-```gitignore
-# Build outputs
+<pre class="diff-pre"># Build outputs
 bin/
 obj/
 
-# Local API keys & secrets (NEVER commit to Git!)
-+ Secrets.props
-+ **/Secrets.props
-```
+# Local API keys &amp; secrets (NEVER commit to Git!)
+<mark>Secrets.props</mark>
+<mark>**/Secrets.props</mark></pre>
 
 > **טיפ חשוב:** תמיד מוסיפים ל-`.gitignore` **לפני** שיוצרים את הקובץ `Secrets.props`!
 
@@ -115,47 +113,41 @@ obj/
   2. לחצו `Cmd+C` ואז `Cmd+V` (או קליק ימני -> `Refactor / Copy`) ושמרו בשם **`Secrets.props`**.
   3. פתחו את `Secrets.props` והדביקו את המפתח האמיתי שלכם.
 
-```xml
-<Project>
-  <PropertyGroup>
-+   <GoogleMapsApiKey>הדביקו_כאן_את_המפתח_האמיתי_מ_Google_Cloud</GoogleMapsApiKey>
-  </PropertyGroup>
-</Project>
-```
+<pre class="diff-pre">&lt;Project&gt;
+  &lt;PropertyGroup&gt;
+<mark>  &lt;GoogleMapsApiKey&gt;הדביקו_כאן_את_המפתח_האמיתי_מ_Google_Cloud&lt;/GoogleMapsApiKey&gt;</mark>
+  &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</pre>
 
 ---
 
 ### שלב ד': חיבור הקובץ וההזרקה בתוך `MauiGoogleMapSample.csproj`
 פתחו את `MauiGoogleMapSample/MauiGoogleMapSample.csproj` (קליק ימני על הפרויקט -> `Edit Project File`) וודאו שהשורות הבאות קיימות לפני `</Project>`:
 
-```xml
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-    <PackageReference Include="Microsoft.Maui.Controls.Maps" Version="$(MauiVersion)" />
-  </ItemGroup>
+<pre class="diff-pre">  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Maui.Controls&quot; Version=&quot;$(MauiVersion)&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Maui.Controls.Maps&quot; Version=&quot;$(MauiVersion)&quot; /&gt;
+  &lt;/ItemGroup&gt;
 
-+ <!-- טוען את המפתח האמיתי מהקובץ המקומי Secrets.props רק אם הוא קיים -->
-+ <Import Project="Secrets.props" Condition="Exists('Secrets.props')" />
+<mark>&lt;!-- טוען את המפתח האמיתי מהקובץ המקומי Secrets.props רק אם הוא קיים --&gt;</mark>
+<mark>&lt;Import Project=&quot;Secrets.props&quot; Condition=&quot;Exists(&#x27;Secrets.props&#x27;)&quot; /&gt;</mark>
 +
-+ <PropertyGroup>
-+   <!-- ערך ברירת מחדל אם הקובץ המקומי לא קיים, כדי שהפרויקט תמיד יתקמפל -->
-+   <GoogleMapsApiKey Condition="'$(GoogleMapsApiKey)' == ''">YOUR_GOOGLE_MAPS_API_KEY_HERE</GoogleMapsApiKey>
-+   <!-- מזריק את המפתח לתוך ${GoogleMapsApiKey} בקובץ AndroidManifest.xml בזמן Build -->
-+   <AndroidManifestPlaceholders>GoogleMapsApiKey=$(GoogleMapsApiKey)</AndroidManifestPlaceholders>
-+ </PropertyGroup>
-</Project>
-```
+<mark>&lt;PropertyGroup&gt;</mark>
+<mark>  &lt;!-- ערך ברירת מחדל אם הקובץ המקומי לא קיים, כדי שהפרויקט תמיד יתקמפל --&gt;</mark>
+<mark>  &lt;GoogleMapsApiKey Condition=&quot;&#x27;$(GoogleMapsApiKey)&#x27; == &#x27;&#x27;&quot;&gt;YOUR_GOOGLE_MAPS_API_KEY_HERE&lt;/GoogleMapsApiKey&gt;</mark>
+<mark>  &lt;!-- מזריק את המפתח לתוך ${GoogleMapsApiKey} בקובץ AndroidManifest.xml בזמן Build --&gt;</mark>
+<mark>  &lt;AndroidManifestPlaceholders&gt;GoogleMapsApiKey=$(GoogleMapsApiKey)&lt;/AndroidManifestPlaceholders&gt;</mark>
+<mark>&lt;/PropertyGroup&gt;</mark>
+&lt;/Project&gt;</pre>
 
 ---
 
 ### שלב ה': שימוש במשתנה המוזרק ב-`AndroidManifest.xml`
 בקובץ `MauiGoogleMapSample/Platforms/Android/AndroidManifest.xml`, במקום לכתוב את המפתח עצמו, כותבים את המשתנה **`${GoogleMapsApiKey}`**:
 
-```xml
-<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
-+   <meta-data android:name="com.google.android.geo.API_KEY" android:value="${GoogleMapsApiKey}" />
-</application>
-```
+<pre class="diff-pre">&lt;application android:allowBackup=&quot;true&quot; android:icon=&quot;@mipmap/appicon&quot; android:roundIcon=&quot;@mipmap/appicon_round&quot; android:supportsRtl=&quot;true&quot;&gt;
+<mark>  &lt;meta-data android:name=&quot;com.google.android.geo.API_KEY&quot; android:value=&quot;${GoogleMapsApiKey}&quot; /&gt;</mark>
+&lt;/application&gt;</pre>
 
 בזמן שתריצו **Build / Run** על אנדרואיד, מנוע הבנייה של .NET מחליף אוטומטית את `${GoogleMapsApiKey}` במפתח מתוך `Secrets.props` שלכם!
 

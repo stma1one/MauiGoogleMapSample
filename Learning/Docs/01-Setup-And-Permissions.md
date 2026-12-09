@@ -3,7 +3,7 @@
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **ענף Git (Branch):** `stage/01-setup-and-permissions`  
 > **קהל יעד:** תלמידים מתחילים בפיתוח אפליקציות מובייל (.NET MAUI)  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן השורות המדויקות שעליכם **להוסיף** לפרויקט.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -42,13 +42,11 @@
 
 ### מה משתנה בקובץ `MauiGoogleMapSample.csproj` לאחר ההתקנה?
 
-```xml
-<ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
-+   <PackageReference Include="Microsoft.Maui.Controls.Maps" Version="$(MauiVersion)" />
-</ItemGroup>
-```
+<pre class="diff-pre">&lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Maui.Controls&quot; Version=&quot;$(MauiVersion)&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.Logging.Debug&quot; Version=&quot;10.0.0&quot; /&gt;
+<mark>  &lt;PackageReference Include=&quot;Microsoft.Maui.Controls.Maps&quot; Version=&quot;$(MauiVersion)&quot; /&gt;</mark>
+&lt;/ItemGroup&gt;</pre>
 
 ---
 
@@ -58,20 +56,18 @@
 כדי שפקד ה-`Map` יעבוד, **חובה** לשרשר את **`.UseMauiMaps()`** ל-`MauiAppBuilder`.  
 בנוסף, אנו משתמשים בשיטת **Fluent Builder Extension Methods** (`RegisterServices`, `RegisterViewModels`, `RegisterViews`) כדי לשמור על `CreateMauiApp()` נקי ומאורגן:
 
-```csharp
-var builder = MauiApp.CreateBuilder();
+<pre class="diff-pre">var builder = MauiApp.CreateBuilder();
 builder
-    .UseMauiApp<App>()
-+   .UseMauiMaps()
-+   .RegisterServices()
-+   .RegisterViewModels()
-+   .RegisterViews()
-    .ConfigureFonts(fonts =>
+    .UseMauiApp&lt;App&gt;()
+<mark>  .UseMauiMaps()</mark>
+<mark>  .RegisterServices()</mark>
+<mark>  .RegisterViewModels()</mark>
+<mark>  .RegisterViews()</mark>
+    .ConfigureFonts(fonts =&gt;
     {
-        fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-        fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-    });
-```
+        fonts.AddFont(&quot;OpenSans-Regular.ttf&quot;, &quot;OpenSansRegular&quot;);
+        fonts.AddFont(&quot;OpenSans-Semibold.ttf&quot;, &quot;OpenSansSemibold&quot;);
+    });</pre>
 
 > **שימו לב — הבהרה חשובה למתחילים!**  
 > בקטע הקוד למטה מופיעים `IMapConfigurationValidator`, `MapConfigurationValidator` ו-`SetupStatusViewModel`.  
@@ -131,18 +127,16 @@ private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 
 ### השורות שיש להוסיף ב-`Platforms/Android/AndroidManifest.xml`:
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:allowBackup="false" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
-+       <meta-data android:name="com.google.android.geo.API_KEY" android:value="${GoogleMapsApiKey}" />
-    </application>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
-+   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-+   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-</manifest>
-```
+<pre class="diff-pre">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;application android:allowBackup=&quot;false&quot; android:icon=&quot;@mipmap/appicon&quot; android:roundIcon=&quot;@mipmap/appicon_round&quot; android:supportsRtl=&quot;true&quot;&gt;
+<mark>      &lt;meta-data android:name=&quot;com.google.android.geo.API_KEY&quot; android:value=&quot;${GoogleMapsApiKey}&quot; /&gt;</mark>
+    &lt;/application&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot; /&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;
+<mark>  &lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot; /&gt;</mark>
+<mark>  &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot; /&gt;</mark>
+&lt;/manifest&gt;</pre>
 
 > **חשוב לדעת למתחילים:** הצהרה ב-`AndroidManifest.xml` היא רק **השלב הראשון** (הרשאה ברמת התקנה). עבור הרשאות רגישות כמו מיקום, Android דורשת גם **אישור בזמן ריצה** מהמשתמש (חלון קופץ "האם לאפשר לאפליקציה לגשת למיקום שלך?") — את זה ניישם בשלב 4.
 

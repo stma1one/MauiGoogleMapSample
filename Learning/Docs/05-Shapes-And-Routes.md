@@ -3,7 +3,7 @@
 > **פרויקט:** CoffeeMap — מפת תחנות קפה ב-.NET MAUI  
 > **ענף Git (Branch):** `stage/05-shapes-and-routes`  
 > **קהל יעד:** תלמידים מתחילים בפיתוח אפליקציות מובייל (.NET MAUI)  
-> **מקרא צבעים בקוד:** שורות המודגשות ב**רקע ירוק וטקסט צהוב** הן שורות חדשות שיש להוסיף לתוך קובץ קיים.
+> **מקרא הדגשות בקוד:** שורות המסומנות ב<mark>מרקר צהוב</mark> הן השורות החדשות שיש **להוסיף** לתוך קובץ קיים.
 
 ---
 
@@ -226,17 +226,15 @@ public IReadOnlyList<MapElement> BuildActiveMapElements()
 ## 5. שלב ג' — בניית ה-XAML שלב אחר שלב (`Views/CoffeeRoutesPage.xaml`)
 
 ### צעד 1: הגדרת כותרת ה-`ContentPage` ומרחבי השמות (`xmlns`)
-```xml
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-+            xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
-+            xmlns:models="clr-namespace:MauiGoogleMapSample.Models"
-+            xmlns:vm="clr-namespace:MauiGoogleMapSample.ViewModels"
-             x:Class="MauiGoogleMapSample.Views.CoffeeRoutesPage"
-+            x:DataType="vm:CoffeeRoutesViewModel"
-+            FlowDirection="RightToLeft"
-             Title="{Binding Title}">
-```
+<pre class="diff-pre">&lt;ContentPage xmlns=&quot;http://schemas.microsoft.com/dotnet/2021/maui&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2009/xaml&quot;
+<mark>           xmlns:maps=&quot;http://schemas.microsoft.com/dotnet/2021/maui/maps&quot;</mark>
+<mark>           xmlns:models=&quot;clr-namespace:MauiGoogleMapSample.Models&quot;</mark>
+<mark>           xmlns:vm=&quot;clr-namespace:MauiGoogleMapSample.ViewModels&quot;</mark>
+             x:Class=&quot;MauiGoogleMapSample.Views.CoffeeRoutesPage&quot;
+<mark>           x:DataType=&quot;vm:CoffeeRoutesViewModel&quot;</mark>
+<mark>           FlowDirection=&quot;RightToLeft&quot;</mark>
+             Title=&quot;{Binding Title}&quot;&gt;</pre>
 
 ### צעד 2: חלוקת המסך (`Grid`), כפתורי השכבות (`Row 0`), המפה (`Row 1`) ופס הסיכום (`Row 2`)
 ```xml
@@ -351,47 +349,43 @@ public partial class CoffeeRoutesPage : ContentPage
 ## 7. שלב ה' — מה מוסיפים ב-`MauiProgram.cs` וב-`AppShell.xaml`?
 
 ### בתוך `MauiProgram.cs`:
-```csharp
-private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
+<pre class="diff-pre">private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
 {
-    builder.Services.AddSingleton<IMapConfigurationValidator, MapConfigurationValidator>();
-    builder.Services.AddSingleton<ICoffeeRegionService, CoffeeRegionService>();
-    builder.Services.AddSingleton<ICoffeeStationService, CoffeeStationService>();
-    builder.Services.AddSingleton<ILocationService, LocationService>();
-+   builder.Services.AddSingleton<ICoffeeRouteService, CoffeeRouteService>();
+    builder.Services.AddSingleton&lt;IMapConfigurationValidator, MapConfigurationValidator&gt;();
+    builder.Services.AddSingleton&lt;ICoffeeRegionService, CoffeeRegionService&gt;();
+    builder.Services.AddSingleton&lt;ICoffeeStationService, CoffeeStationService&gt;();
+    builder.Services.AddSingleton&lt;ILocationService, LocationService&gt;();
+<mark>  builder.Services.AddSingleton&lt;ICoffeeRouteService, CoffeeRouteService&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<SetupStatusViewModel>();
-    builder.Services.AddTransient<MapDisplayViewModel>();
-    builder.Services.AddTransient<CoffeePinsViewModel>();
-    builder.Services.AddTransient<UserLocationViewModel>();
-+   builder.Services.AddTransient<CoffeeRoutesViewModel>();
+    builder.Services.AddTransient&lt;SetupStatusViewModel&gt;();
+    builder.Services.AddTransient&lt;MapDisplayViewModel&gt;();
+    builder.Services.AddTransient&lt;CoffeePinsViewModel&gt;();
+    builder.Services.AddTransient&lt;UserLocationViewModel&gt;();
+<mark>  builder.Services.AddTransient&lt;CoffeeRoutesViewModel&gt;();</mark>
     return builder;
 }
 
 private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
 {
-    builder.Services.AddTransient<MainPage>();
-    builder.Services.AddTransient<MapDisplayPage>();
-    builder.Services.AddTransient<CoffeePinsPage>();
-    builder.Services.AddTransient<UserLocationPage>();
-+   builder.Services.AddTransient<CoffeeRoutesPage>();
+    builder.Services.AddTransient&lt;MainPage&gt;();
+    builder.Services.AddTransient&lt;MapDisplayPage&gt;();
+    builder.Services.AddTransient&lt;CoffeePinsPage&gt;();
+    builder.Services.AddTransient&lt;UserLocationPage&gt;();
+<mark>  builder.Services.AddTransient&lt;CoffeeRoutesPage&gt;();</mark>
     return builder;
-}
-```
+}</pre>
 
 ### בתוך `AppShell.xaml`:
-```xml
-    <FlyoutItem Title="שלב 4: מיקום GPS" Icon="icon_gps.png">
-        <ShellContent Title="שלב 4: מיקום GPS" ContentTemplate="{DataTemplate views:UserLocationPage}" Route="UserLocationPage" />
-    </FlyoutItem>
-+   <FlyoutItem Title="שלב 5: מסלולים וצורות" Icon="icon_routes.png">
-+       <ShellContent Title="שלב 5: מסלולים וצורות" ContentTemplate="{DataTemplate views:CoffeeRoutesPage}" Route="CoffeeRoutesPage" />
-+   </FlyoutItem>
-```
+<pre class="diff-pre">    &lt;FlyoutItem Title=&quot;שלב 4: מיקום GPS&quot; Icon=&quot;icon_gps.png&quot;&gt;
+        &lt;ShellContent Title=&quot;שלב 4: מיקום GPS&quot; ContentTemplate=&quot;{DataTemplate views:UserLocationPage}&quot; Route=&quot;UserLocationPage&quot; /&gt;
+    &lt;/FlyoutItem&gt;
+<mark>  &lt;FlyoutItem Title=&quot;שלב 5: מסלולים וצורות&quot; Icon=&quot;icon_routes.png&quot;&gt;</mark>
+<mark>      &lt;ShellContent Title=&quot;שלב 5: מסלולים וצורות&quot; ContentTemplate=&quot;{DataTemplate views:CoffeeRoutesPage}&quot; Route=&quot;CoffeeRoutesPage&quot; /&gt;</mark>
+<mark>  &lt;/FlyoutItem&gt;</mark></pre>
 
 ---
 
